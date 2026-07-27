@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { ExternalLink, Github, X } from 'lucide-react';
 
 const ProjectsPage = () => {
@@ -19,7 +18,7 @@ const ProjectsPage = () => {
             ],
             technologies: ['C#', '.NET', 'Python', 'SQL Server', 'Hangfire', 'Polly'],
             tags: ['Data Engineering', 'ETL', 'ASP.NET Core'],
-            image: '/profile.jpg',
+            image: '/datawarehouse-architecture.jpg',
             link: '#',
             github: '#',
         },
@@ -36,7 +35,7 @@ const ProjectsPage = () => {
             ],
             technologies: ['Django', '.NET', 'React', 'Redux', 'SSAS', 'Selenium'],
             tags: ['Analytics', 'Web Scraping', 'Enterprise'],
-            image: '/profile.jpg',
+            image: '/commersee-dashboard.jpg',
             link: 'https://commersee.com/',
             github: '#',
         },
@@ -53,7 +52,7 @@ const ProjectsPage = () => {
             ],
             technologies: ['C#', '.NET 8', 'Entity Framework Core', 'OpenAI', 'Vector Search'],
             tags: ['AI', 'RAG', 'Customer Support'],
-            image: '/profile.jpg',
+            image: '/ranswer-dashboard.jpg',
             link: '#',
             github: '#',
         },
@@ -70,25 +69,25 @@ const ProjectsPage = () => {
             ],
             technologies: ['Angular', 'SQL Server', 'PHP', 'Java', 'Android'],
             tags: ['Logistics', 'Warehouse', 'Operations'],
-            image: '/profile.jpg',
+            image: '/iris-logo.jpg',
             link: '#',
             github: '#',
         },
         {
-            title: 'GS1 Certification Manager',
-            description: 'Award-winning Oracle APEX certification management system developed during Erasmus+ studies.',
-            about: 'Created a multi-role certified application with multi-language support and relational architecture, selected as the top student project and presented to GS1 Slovenija.',
+            title: 'Smartbill – Trendyol Romania Invoice Integration',
+            description: 'FinTech integration module for automated invoice creation between Smartbill and Trendyol Romania.',
+            about: 'Created a FinTech integration module for Smartbill to work with Trendyol Romania. It allows Smartbill to automatically create invoices for orders coming from Trendyol Romania, then uploads the invoice created back into Trendyol Romania.',
             keyFeatures: [
-                'Relational database design with multi-role authorization',
-                'English, Turkish, and Slovenian multi-language support',
-                'Top project selected for GS1 Slovenija presentation',
-                'Oracle APEX implementation for enterprise certification workflows',
+                'Automated invoice creation from Trendyol Romania orders',
+                'Bidirectional sync between Smartbill and Trendyol Romania',
+                'REST API integration with NestJS backend',
+                'Robust error handling and retry logic for invoice uploads',
             ],
-            technologies: ['Oracle APEX', 'Oracle Database'],
-            tags: ['Academic', 'Database', 'Enterprise'],
-            image: '/profile.jpg',
-            link: 'https://github.com/burhansancakli/GS1CertificationManager',
-            github: 'https://github.com/burhansancakli/GS1CertificationManager',
+            technologies: ['NestJS', 'TypeScript', 'REST APIs', 'Node.js'],
+            tags: ['FinTech', 'Integration', 'Invoicing'],
+            image: '/smartbill-trendyol.jpg',
+            link: '#',
+            github: '#',
         },
         {
             title: 'Getir Warehouse Scraper',
@@ -102,37 +101,16 @@ const ProjectsPage = () => {
             ],
             technologies: ['Python', 'API Reverse Engineering', 'Web Scraping'],
             tags: ['Scraping', 'Automation', 'Marketplace'],
-            image: '/profile.jpg',
+            image: '/getir-map.jpg',
             link: 'https://github.com/burhansancakli/getir-warehouse-scraper.git',
             github: 'https://github.com/burhansancakli/getir-warehouse-scraper.git',
         },
     ];
 
-    const container = {
-        hidden: { opacity: 0 },
-        show: {
-            opacity: 1,
-            transition: {
-                staggerChildren: 0.1,
-            },
-        },
-    };
-
-    const item = {
-        hidden: { opacity: 0, y: 20 },
-        show: { opacity: 1, y: 0 },
-    };
-
     return (
         <div id="projects" className="min-h-screen py-20 pt-32 px-4">
             <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
-                <motion.div
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6 }}
-                    className="text-center mb-16"
-                >
+                <div className="text-center mb-16" data-animate="fade-up">
                     <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold mb-4">
                         <span className="bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-300">
                             Featured Projects
@@ -140,25 +118,13 @@ const ProjectsPage = () => {
                     </h1>
                     <div className="w-20 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto rounded-full mb-4" />
                     <p className="text-lg sm:text-xl text-gray-400">Enterprise-grade systems, analytics platforms, and research-driven engineering work.</p>
-                </motion.div>
+                </div>
 
-                <motion.div
-                    variants={container}
-                    initial="hidden"
-                    whileInView="show"
-                    viewport={{ once: true, amount: 0.1 }}
-                    className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8"
-                >
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
                     {displayProjects.map((project, index) => (
-                        <motion.div
+                        <div
                             key={index}
-                            variants={item}
-                            whileHover={{
-                                y: -12,
-                                rotateY: 3,
-                                rotateX: 3,
-                            }}
-                            onPointerDown={() => setSelectedProject(project)}
+                            className={`project-card overflow-hidden group cursor-pointer relative focus:outline-none stagger-${(index % 5) + 1}`}
                             onClick={() => setSelectedProject(project)}
                             onKeyDown={(e) => {
                                 if (e.key === 'Enter' || e.key === ' ') {
@@ -167,8 +133,6 @@ const ProjectsPage = () => {
                             }}
                             role="button"
                             tabIndex={0}
-                            className="premium-card overflow-hidden group cursor-pointer relative focus:outline-none"
-                            style={{ transformStyle: 'preserve-3d' }}
                         >
                             <div className="w-full h-48 bg-gradient-to-br from-blue-500/20 to-purple-500/20 overflow-hidden relative flex items-center justify-center text-white text-lg font-semibold">
                                 <img
@@ -188,117 +152,104 @@ const ProjectsPage = () => {
                                 </p>
                                 <div className="flex flex-wrap gap-2">
                                     {project.tags.map((tag, i) => (
-                                        <motion.span
+                                        <span
                                             key={i}
-                                            className="text-xs px-3 py-1 rounded-full bg-blue-500/10 text-blue-300 border border-blue-500/20"
-                                            whileHover={{
-                                                scale: 1.1,
-                                                backgroundColor: 'rgba(59, 130, 246, 0.2)',
-                                                borderColor: 'rgba(59, 130, 246, 0.4)',
-                                            }}
+                                            className="text-xs px-3 py-1 rounded-full bg-blue-500/10 text-blue-300 border border-blue-500/20 transition-all duration-200 hover:scale-110 hover:bg-blue-500/20 hover:border-blue-500/40"
                                         >
                                             {tag}
-                                        </motion.span>
+                                        </span>
                                     ))}
                                 </div>
                             </div>
-                            <motion.div
+                            <div
                                 className="absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"
                                 style={{
                                     boxShadow: '0 0 30px rgba(96, 165, 250, 0.3), 0 0 60px rgba(168, 85, 247, 0.2)',
                                 }}
                             />
-                        </motion.div>
+                        </div>
                     ))}
-                </motion.div>
+                </div>
             </div>
 
-            <AnimatePresence>
-                {selectedProject && (
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        className="fixed inset-0 bg-black/80 backdrop-blur-sm z-[10000] flex items-center justify-center p-4 sm:p-6"
-                        onClick={() => setSelectedProject(null)}
+            {selectedProject && (
+                <div
+                    className="modal-overlay"
+                    onClick={() => setSelectedProject(null)}
+                >
+                    <div
+                        className="modal-content"
+                        onClick={(e) => e.stopPropagation()}
                     >
-                        <motion.div
-                            initial={{ scale: 0.9, opacity: 0 }}
-                            animate={{ scale: 1, opacity: 1 }}
-                            exit={{ scale: 0.9, opacity: 0 }}
-                            onClick={(e) => e.stopPropagation()}
-                            className="bg-gradient-to-br from-gray-900 to-slate-900 border border-white/20 rounded-2xl max-w-3xl w-full max-h-[80vh] sm:max-h-[75vh] overflow-y-auto"
-                        >
-                            <div className="relative h-56 overflow-hidden rounded-t-2xl">
-                                <img
-                                    src={selectedProject.image || '/profile.jpg'}
-                                    alt={selectedProject.title}
-                                    className="w-full h-full object-cover"
-                                />
-                                <div className="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent" />
-                                <button
-                                    onClick={() => setSelectedProject(null)}
-                                    className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/10 backdrop-blur-lg border border-white/20 flex items-center justify-center hover:bg-white/20 transition-colors z-10"
-                                >
-                                    <X size={20} />
-                                </button>
-                            </div>
+                        <div className="relative h-56 overflow-hidden rounded-t-2xl">
+                            <img
+                                src={selectedProject.image || '/profile.jpg'}
+                                alt={selectedProject.title}
+                                className="w-full h-full object-cover"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent" />
+                            <button
+                                onClick={() => setSelectedProject(null)}
+                                className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/10 backdrop-blur-lg border border-white/20 flex items-center justify-center hover:bg-white/20 transition-colors z-10"
+                            >
+                                <X size={20} />
+                            </button>
+                        </div>
 
-                            <div className="p-4 sm:p-6">
-                                <h2 className="text-3xl font-bold mb-4 text-white">{selectedProject.title}</h2>
-                                <div className="mb-5">
-                                    <h3 className="text-lg font-semibold text-blue-400 mb-2">About Project</h3>
-                                    <p className="text-gray-300 leading-relaxed text-sm">{selectedProject.about}</p>
-                                </div>
-                                <div className="mb-5">
-                                    <h3 className="text-lg font-semibold text-blue-400 mb-2">Key Features</h3>
-                                    <ul className="space-y-1.5">
-                                        {selectedProject.keyFeatures.map((feature, index) => (
-                                            <li key={index} className="flex items-start text-gray-300 text-sm">
-                                                <span className="text-blue-400 mr-2">•</span>
-                                                {feature}
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </div>
-                                <div className="mb-5">
-                                    <h3 className="text-lg font-semibold text-blue-400 mb-2">Technologies Used</h3>
-                                    <div className="flex flex-wrap gap-2">
-                                        {selectedProject.technologies.map((tech, index) => (
-                                            <span
-                                                key={index}
-                                                className="px-3 py-1.5 rounded-lg bg-blue-500/10 text-blue-300 border border-blue-500/30 text-xs font-medium"
-                                            >
-                                                {tech}
-                                            </span>
-                                        ))}
-                                    </div>
-                                </div>
-                                <div className="flex gap-3 pt-4 border-t border-white/10">
-                                    <a
-                                        href={selectedProject.link}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="flex-1 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 rounded-lg font-medium flex items-center justify-center gap-2 transition-colors text-sm"
-                                    >
-                                        <ExternalLink size={16} />
-                                        Live Demo
-                                    </a>
-                                    <a
-                                        href={selectedProject.github}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="flex-1 px-5 py-2.5 bg-white/5 border border-white/10 hover:bg-white/10 rounded-lg font-medium flex items-center justify-center gap-2 transition-colors text-sm"
-                                    >
-                                        <Github size={16} />
-                                        View Code
-                                    </a>
+                        <div className="p-4 sm:p-6">
+                            <h2 className="text-3xl font-bold mb-4 text-white">{selectedProject.title}</h2>
+                            <div className="mb-5">
+                                <h3 className="text-lg font-semibold text-blue-400 mb-2">About Project</h3>
+                                <p className="text-gray-300 leading-relaxed text-sm">{selectedProject.about}</p>
+                            </div>
+                            <div className="mb-5">
+                                <h3 className="text-lg font-semibold text-blue-400 mb-2">Key Features</h3>
+                                <ul className="space-y-1.5">
+                                    {selectedProject.keyFeatures.map((feature, index) => (
+                                        <li key={index} className="flex items-start text-gray-300 text-sm">
+                                            <span className="text-blue-400 mr-2">•</span>
+                                            {feature}
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                            <div className="mb-5">
+                                <h3 className="text-lg font-semibold text-blue-400 mb-2">Technologies Used</h3>
+                                <div className="flex flex-wrap gap-2">
+                                    {selectedProject.technologies.map((tech, index) => (
+                                        <span
+                                            key={index}
+                                            className="px-3 py-1.5 rounded-lg bg-blue-500/10 text-blue-300 border border-blue-500/30 text-xs font-medium"
+                                        >
+                                            {tech}
+                                        </span>
+                                    ))}
                                 </div>
                             </div>
-                        </motion.div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
+                            <div className="flex gap-3 pt-4 border-t border-white/10">
+                                <a
+                                    href={selectedProject.link}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="flex-1 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 rounded-lg font-medium flex items-center justify-center gap-2 transition-colors text-sm"
+                                >
+                                    <ExternalLink size={16} />
+                                    Live Demo
+                                </a>
+                                <a
+                                    href={selectedProject.github}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="flex-1 px-5 py-2.5 bg-white/5 border border-white/10 hover:bg-white/10 rounded-lg font-medium flex items-center justify-center gap-2 transition-colors text-sm"
+                                >
+                                    <Github size={16} />
+                                    View Code
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            )}
         </div>
     );
 };

@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { Download, Mail, MapPin, Linkedin, Github, Briefcase, GraduationCap, Award, Code } from 'lucide-react';
 
 const ResumePage = () => {
@@ -134,31 +133,10 @@ const ResumePage = () => {
         ],
     };
 
-    const container = {
-        hidden: { opacity: 0 },
-        show: {
-            opacity: 1,
-            transition: {
-                staggerChildren: 0.1,
-            },
-        },
-    };
-
-    const item = {
-        hidden: { opacity: 0, y: 20 },
-        show: { opacity: 1, y: 0 },
-    };
-
     return (
         <div id="resume" className="min-h-screen py-20 pt-32 px-4">
             <div className="container mx-auto px-4 sm:px-6 max-w-6xl">
-                <motion.div
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6 }}
-                    className="text-center mb-16"
-                >
+                <div className="text-center mb-16" data-animate="fade-up">
                     <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold mb-4">
                         <span className="bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-300">
                             Resume
@@ -166,16 +144,10 @@ const ResumePage = () => {
                     </h1>
                     <div className="w-20 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto rounded-full mb-4" />
                     <p className="text-lg sm:text-xl text-gray-400 px-4">Professional Experience & Qualifications</p>
-                </motion.div>
+                </div>
 
                 <div className="space-y-8">
-                    <motion.div
-                        initial={{ opacity: 0, y: 30 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, amount: 0.15 }}
-                        transition={{ duration: 0.6 }}
-                        className="bg-white/5 border border-white/10 rounded-2xl p-8"
-                    >
+                    <div className="bg-white/5 border border-white/10 rounded-2xl p-8 stagger-1" data-animate="fade-up">
                         <div className="max-w-3xl mx-auto">
                             <h2 className="text-4xl font-bold text-white mb-2">{resumeData.personal.name}</h2>
                             <p className="text-xl text-blue-400 mb-6">{resumeData.personal.title}</p>
@@ -201,15 +173,9 @@ const ResumePage = () => {
 
                             <p className="text-gray-300 leading-relaxed">{resumeData.summary}</p>
                         </div>
-                    </motion.div>
+                    </div>
 
-                    <motion.div
-                        initial={{ opacity: 0, y: 30 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, amount: 0.15 }}
-                        transition={{ duration: 0.6 }}
-                        className="bg-white/5 border border-white/10 rounded-2xl p-8"
-                    >
+                    <div className="bg-white/5 border border-white/10 rounded-2xl p-8 stagger-2" data-animate="fade-up">
                         <div className="flex items-center gap-3 mb-6">
                             <div className="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center">
                                 <Briefcase size={20} className="text-blue-400" />
@@ -235,15 +201,9 @@ const ResumePage = () => {
                                 </ul>
                             </div>
                         ))}
-                    </motion.div>
+                    </div>
 
-                    <motion.div
-                        initial={{ opacity: 0, y: 30 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, amount: 0.15 }}
-                        transition={{ duration: 0.6 }}
-                        className="bg-white/5 border border-white/10 rounded-2xl p-8"
-                    >
+                    <div className="bg-white/5 border border-white/10 rounded-2xl p-8 stagger-3" data-animate="fade-up">
                         <div className="flex items-center gap-3 mb-6">
                             <div className="w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center">
                                 <GraduationCap size={20} className="text-purple-400" />
@@ -269,15 +229,9 @@ const ResumePage = () => {
                                 )}
                             </div>
                         ))}
-                    </motion.div>
+                    </div>
 
-                    <motion.div
-                        initial={{ opacity: 0, y: 30 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, amount: 0.15 }}
-                        transition={{ duration: 0.6 }}
-                        className="bg-white/5 border border-white/10 rounded-2xl p-8"
-                    >
+                    <div className="bg-white/5 border border-white/10 rounded-2xl p-8 stagger-4" data-animate="fade-up">
                         <div className="flex items-center gap-3 mb-6">
                             <div className="w-10 h-10 rounded-full bg-green-500/20 flex items-center justify-center">
                                 <Code size={20} className="text-green-400" />
@@ -299,15 +253,9 @@ const ResumePage = () => {
                                 </div>
                             ))}
                         </div>
-                    </motion.div>
+                    </div>
 
-                    <motion.div
-                        initial={{ opacity: 0, y: 30 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, amount: 0.15 }}
-                        transition={{ duration: 0.6 }}
-                        className="bg-white/5 border border-white/10 rounded-2xl p-8"
-                    >
+                    <div className="bg-white/5 border border-white/10 rounded-2xl p-8 stagger-5" data-animate="fade-up">
                         <div className="flex items-center gap-3 mb-6">
                             <div className="w-10 h-10 rounded-full bg-orange-500/20 flex items-center justify-center">
                                 <Award size={20} className="text-orange-400" />
@@ -324,15 +272,9 @@ const ResumePage = () => {
                                 </div>
                             ))}
                         </div>
-                    </motion.div>
+                    </div>
 
-                    <motion.div
-                        initial={{ opacity: 0, y: 30 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, amount: 0.15 }}
-                        transition={{ duration: 0.6 }}
-                        className="bg-white/5 border border-white/10 rounded-2xl p-8"
-                    >
+                    <div className="bg-white/5 border border-white/10 rounded-2xl p-8" data-animate="fade-up">
                         <div className="text-center mb-6">
                             <h3 className="text-2xl font-bold text-white mb-4">Download Resume</h3>
                             <p className="text-gray-400 mb-6">View or download my complete resume in PDF format</p>
@@ -354,7 +296,7 @@ const ResumePage = () => {
                                 title="Resume Preview"
                             />
                         </div>
-                    </motion.div>
+                    </div>
                 </div>
             </div>
         </div>

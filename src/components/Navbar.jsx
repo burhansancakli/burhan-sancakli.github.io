@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import '@fortawesome/fontawesome-free/css/all.min.css';
+import { Github, Linkedin, Mail } from 'lucide-react';
 
 const Navbar = () => {
     const [activeSection, setActiveSection] = useState('home');
@@ -15,9 +15,9 @@ const Navbar = () => {
     ];
 
     const socialIcons = [
-        { icon: 'fa-linkedin', href: 'https://www.linkedin.com/in/burhan-sancakli/', label: 'LinkedIn' },
-        { icon: 'fa-github', href: 'https://github.com/burhansancakli/', label: 'GitHub' },
-        { icon: 'fa-envelope', href: 'mailto:burhan.sancakli@gmail.com', label: 'Email' },
+        { icon: Linkedin, href: 'https://www.linkedin.com/in/burhan-sancakli/', label: 'LinkedIn' },
+        { icon: Github, href: 'https://github.com/burhansancakli/', label: 'GitHub' },
+        { icon: Mail, href: 'mailto:burhan.sancakli@gmail.com', label: 'Email' },
     ];
 
     useEffect(() => {
@@ -74,18 +74,21 @@ const Navbar = () => {
                     ))}
                 </div>
                 <div className="social-icons">
-                    {socialIcons.map((social, index) => (
-                        <a
-                            key={index}
-                            href={social.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="social-icon"
-                            aria-label={social.label}
-                        >
-                            <i className={`fas ${social.icon}`}></i>
-                        </a>
-                    ))}
+                    {socialIcons.map((social, index) => {
+                        const Icon = social.icon;
+                        return (
+                            <a
+                                key={index}
+                                href={social.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="social-icon"
+                                aria-label={social.label}
+                            >
+                                <Icon size={18} />
+                            </a>
+                        );
+                    })}
                 </div>
             </div>
         </nav>

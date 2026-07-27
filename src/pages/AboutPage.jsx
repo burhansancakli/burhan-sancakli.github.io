@@ -1,33 +1,11 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { Mail, MapPin, Linkedin, Github, Code, Award, Briefcase, GraduationCap, Lightbulb } from 'lucide-react';
 
 const AboutPage = () => {
-    const container = {
-        hidden: { opacity: 0 },
-        show: {
-            opacity: 1,
-            transition: {
-                staggerChildren: 0.1,
-            },
-        },
-    };
-
-    const item = {
-        hidden: { opacity: 0, y: 20 },
-        show: { opacity: 1, y: 0 },
-    };
-
     return (
         <div id="about" className="min-h-screen py-20 pt-32 px-4">
             <div className="container mx-auto px-4 sm:px-6 max-w-6xl">
-                <motion.div
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6 }}
-                    className="text-center mb-16"
-                >
+                <div className="text-center mb-16" data-animate="fade-up">
                     <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold mb-4">
                         <span className="bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-300">
                             About Me
@@ -35,17 +13,11 @@ const AboutPage = () => {
                     </h1>
                     <div className="w-20 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto rounded-full mb-4" />
                     <p className="text-lg sm:text-xl text-gray-400">Senior engineer delivering scalable, enterprise-grade solutions.</p>
-                </motion.div>
+                </div>
 
-                <motion.div
-                    variants={container}
-                    initial="hidden"
-                    whileInView="show"
-                    viewport={{ once: true, amount: 0.15 }}
-                    className="space-y-8"
-                >
+                <div className="space-y-8">
                     <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-                        <motion.div variants={item} className="flex items-center justify-center">
+                        <div className="flex items-center justify-center" data-animate="fade-left">
                             <div className="relative group">
                                 <div className="absolute -inset-2 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 rounded-full blur-2xl opacity-60 group-hover:opacity-90 transition duration-500"></div>
                                 <div className="relative w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 lg:w-88 lg:h-88 rounded-full overflow-hidden">
@@ -58,9 +30,9 @@ const AboutPage = () => {
                                 <div className="hidden sm:block absolute -inset-8 border-2 border-blue-500/20 rounded-full animate-pulse"></div>
                                 <div className="hidden md:block absolute -inset-14 border border-purple-500/10 rounded-full"></div>
                             </div>
-                        </motion.div>
+                        </div>
 
-                        <motion.div variants={item} className="bg-white/5 border border-white/10 rounded-2xl p-8 flex flex-col justify-center">
+                        <div className="bg-white/5 border border-white/10 rounded-2xl p-8 flex flex-col justify-center" data-animate="fade-right">
                             <h2 className="text-3xl font-bold text-white mb-2">Burhan Sancaklı</h2>
                             <p className="text-xl text-blue-400 mb-4">Senior Full-Stack Software Engineer</p>
                             <p className="text-gray-300 leading-relaxed mb-4">
@@ -69,10 +41,10 @@ const AboutPage = () => {
                             <p className="text-gray-300 leading-relaxed">
                                 I build scalable systems for e-commerce analytics, AI-assisted automation, and enterprise reporting applications with a strong focus on performance, maintainability, and team collaboration.
                             </p>
-                        </motion.div>
+                        </div>
                     </div>
 
-                    <motion.div variants={item} className="grid md:grid-cols-4 gap-6">
+                    <div className="grid md:grid-cols-4 gap-6 stagger-2" data-animate="fade-up">
                         <div className="bg-white/5 border border-white/10 rounded-xl p-6 text-center hover:bg-white/10 transition-colors">
                             <div className="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center mx-auto mb-3">
                                 <Briefcase size={24} className="text-blue-400" />
@@ -104,9 +76,9 @@ const AboutPage = () => {
                             <div className="text-3xl font-bold text-white mb-1">3</div>
                             <div className="text-sm text-gray-400">Academic Programs</div>
                         </div>
-                    </motion.div>
+                    </div>
 
-                    <motion.div variants={item} className="bg-white/5 border border-white/10 rounded-2xl p-8">
+                    <div className="bg-white/5 border border-white/10 rounded-2xl p-8 stagger-3" data-animate="fade-up">
                         <h3 className="text-2xl font-bold text-white mb-6">What I Do</h3>
                         <div className="grid md:grid-cols-2 gap-6">
                             <div className="space-y-4">
@@ -161,9 +133,9 @@ const AboutPage = () => {
                                 </div>
                             </div>
                         </div>
-                    </motion.div>
+                    </div>
 
-                    <motion.div variants={item} className="bg-white/5 border border-white/10 rounded-2xl p-8">
+                    <div className="bg-white/5 border border-white/10 rounded-2xl p-8 stagger-4" data-animate="fade-up">
                         <h3 className="text-2xl font-bold text-white mb-6">Let's Connect</h3>
                         <div className="grid md:grid-cols-2 gap-6">
                             <div className="space-y-4">
@@ -206,8 +178,8 @@ const AboutPage = () => {
                                 </div>
                             </div>
                         </div>
-                    </motion.div>
-                </motion.div>
+                    </div>
+                </div>
             </div>
         </div>
     );

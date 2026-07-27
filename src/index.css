@@ -76,6 +76,192 @@
   .glow-effect:hover::before {
     opacity: 0.7;
   }
+
+  /* ===== SKILL CARDS — CSS-only, no framer-motion ===== */
+  .skill-card {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-6 text-center cursor-default relative overflow-hidden;
+    transform-style: preserve-3d;
+    transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .skill-card:hover {
+    transform: translateY(-8px) scale(1.05);
+    @apply bg-white/10 border-white/20 shadow-2xl;
+  }
+
+  .skill-card-icon {
+    @apply text-blue-400 flex justify-center mb-3 relative z-10;
+    transition: transform 0.3s ease;
+  }
+
+  .skill-card:hover .skill-card-icon {
+    transform: scale(1.15) rotate(-5deg);
+  }
+
+  .skill-card-glow {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    box-shadow: 0 0 20px rgba(96, 165, 250, 0.3), 0 0 40px rgba(96, 165, 250, 0.1);
+    pointer-events: none;
+  }
+
+  .skill-card:hover .skill-card-glow {
+    opacity: 1;
+  }
+
+  /* CTA card */
+  .cta-card {
+    @apply bg-gradient-to-br from-blue-500/10 via-purple-500/10 to-pink-500/10 border border-white/20 rounded-2xl;
+  }
+
+  .cta-card:hover {
+    transform: scale(1.02);
+    transition: transform 0.3s ease;
+  }
+
+  .cta-card-bg {
+    position: absolute;
+    inset: 0;
+    opacity: 0.3;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(168, 85, 247, 0.1) 100%);
+    animation: gradient-shift 10s ease infinite;
+    background-size: 200% 200%;
+  }
+
+  /* ===== SCROLL REVEAL — JS sets inline styles when scrolling into view ===== */
+  [data-animate] {
+    opacity: 0;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  [data-animate="fade-up"] {
+    transform: translateY(30px);
+  }
+
+  [data-animate="fade-left"] {
+    transform: translateX(-50px);
+  }
+
+  [data-animate="fade-right"] {
+    transform: translateX(50px);
+  }
+
+  [data-animate="scale-in"] {
+    transform: scale(0.9);
+  }
+
+  [data-animate].revealed {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  /* ===== PROJECT & CERT CARDS ===== */
+  .project-card, .cert-card {
+    @apply bg-white/5 border border-white/10 rounded-xl overflow-hidden flex flex-col;
+    transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+  }
+
+  .project-card:hover, .cert-card:hover {
+    @apply bg-white/10 border-blue-500/50;
+    transform: translateY(-8px);
+    box-shadow: 0 8px 30px rgba(59, 130, 246, 0.15);
+  }
+
+  /* ===== MODAL ===== */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(4px);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    animation: fade-in 0.2s ease;
+  }
+
+  .modal-content {
+    background: linear-gradient(to bottom right, #111827, #0f172a);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 1rem;
+    max-width: 48rem;
+    width: 100%;
+    max-height: 80vh;
+    overflow-y: auto;
+    animation: scale-in 0.3s ease;
+  }
+
+  @keyframes fade-in-left {
+    from { opacity: 0; transform: translateX(-50px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes fade-in-right {
+    from { opacity: 0; transform: translateX(50px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes scale-in {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* ===== ANIMATED BACKGROUND ORBS ===== */
+  .orb-1, .orb-2, .orb-3 {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+  }
+
+  .orb-1 {
+    top: -10%; left: -10%;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.4) 0%, transparent 70%);
+    opacity: 0.3;
+    animation: orb-float-1 20s ease-in-out infinite;
+  }
+
+  .orb-2 {
+    bottom: -10%; right: -10%;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(168, 85, 247, 0.4) 0%, transparent 70%);
+    opacity: 0.3;
+    animation: orb-float-2 25s ease-in-out infinite;
+  }
+
+  .orb-3 {
+    top: 40%; left: 50%;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(236, 72, 153, 0.4) 0%, transparent 70%);
+    opacity: 0.2;
+    filter: blur(100px);
+    animation: orb-float-3 18s ease-in-out infinite;
+  }
+
+  @keyframes orb-float-1 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(100px, 50px) scale(1.2); }
+  }
+
+  @keyframes orb-float-2 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(-100px, -50px) scale(1.3); }
+  }
+
+  @keyframes orb-float-3 {
+    0%, 100% { transform: translate(-250px, -250px) scale(1); }
+    50% { transform: translate(-150px, -200px) scale(1.1); }
+  }
 }
 
 /* ===== NAVBAR STYLES ===== */

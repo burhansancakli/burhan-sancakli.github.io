@@ -1,81 +1,67 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import {
+    Code, Settings, Leaf, Atom, SkipForward,
+    Database, FileText, RefreshCw, Package, TrendingUp, BarChart3,
+    Puzzle, HardDrive, Link, Globe, Plug, Shield, ShieldCheck,
+    Wrench, Timer, Container, Rocket,
+    Bot, Theater, Calculator, Ruler, Zap, CheckCircle,
+} from 'lucide-react';
+
+const skillsData = [
+    { name: 'C#', category: 'Programming & Frameworks', icon: Code },
+    { name: '.NET', category: 'Programming & Frameworks', icon: Settings },
+    { name: 'Python', category: 'Programming & Frameworks', icon: Code },
+    { name: 'Django', category: 'Programming & Frameworks', icon: Leaf },
+    { name: 'React.js', category: 'Programming & Frameworks', icon: Atom },
+    { name: 'Next.js', category: 'Programming & Frameworks', icon: SkipForward },
+    { name: 'Angular', category: 'Programming & Frameworks', icon: Code },
+    { name: 'PHP', category: 'Programming & Frameworks', icon: Code },
+    { name: 'Laravel', category: 'Programming & Frameworks', icon: Globe },
+
+    { name: 'MSSQL', category: 'Database & Data', icon: Database },
+    { name: 'SSMS', category: 'Database & Data', icon: FileText },
+    { name: 'ETL', category: 'Database & Data', icon: RefreshCw },
+    { name: 'SSIS', category: 'Database & Data', icon: Package },
+    { name: 'DAX', category: 'Database & Data', icon: TrendingUp },
+    { name: 'SSAS', category: 'Database & Data', icon: BarChart3 },
+    { name: 'Oracle APEX', category: 'Database & Data', icon: Puzzle },
+    { name: 'SQL Server', category: 'Database & Data', icon: HardDrive },
+    { name: 'Entity Framework', category: 'Database & Data', icon: Link },
+
+    { name: 'Web Scraping', category: 'Analytics & Automation', icon: Globe },
+    { name: 'REST APIs', category: 'Analytics & Automation', icon: Plug },
+    { name: 'JWT Authentication', category: 'Analytics & Automation', icon: Shield },
+    { name: 'Proxy Infrastructure', category: 'Analytics & Automation', icon: ShieldCheck },
+    { name: 'Polly', category: 'Analytics & Automation', icon: Wrench },
+    { name: 'Hangfire', category: 'Analytics & Automation', icon: Timer },
+    { name: 'Docker', category: 'Analytics & Automation', icon: Container },
+    { name: 'GitHub Actions', category: 'Analytics & Automation', icon: Rocket },
+
+    { name: 'Pandas', category: 'Tools & Practices', icon: BarChart3 },
+    { name: 'SQLAlchemy', category: 'Tools & Practices', icon: Database },
+    { name: 'pyodbc', category: 'Tools & Practices', icon: Plug },
+    { name: 'Selenium', category: 'Tools & Practices', icon: Bot },
+    { name: 'Playwright', category: 'Tools & Practices', icon: Theater },
+    { name: 'OLAP Cubes', category: 'Tools & Practices', icon: Calculator },
+    { name: 'SSAS', category: 'Tools & Practices', icon: Ruler },
+    { name: 'Agile / Scrum', category: 'Tools & Practices', icon: Zap },
+    { name: 'Unit Testing', category: 'Tools & Practices', icon: CheckCircle },
+];
+
+const categories = ['All Skills', 'Programming & Frameworks', 'Database & Data', 'Analytics & Automation', 'Tools & Practices'];
 
 const SkillsPage = () => {
     const [activeFilter, setActiveFilter] = useState('All Skills');
-
-    const skillsData = [
-        { name: 'C#', category: 'Programming & Frameworks', icon: '💠' },
-        { name: '.NET', category: 'Programming & Frameworks', icon: '⚙️' },
-        { name: 'Python', category: 'Programming & Frameworks', icon: '🐍' },
-        { name: 'Django', category: 'Programming & Frameworks', icon: '🌿' },
-        { name: 'React.js', category: 'Programming & Frameworks', icon: '⚛️' },
-        { name: 'Next.js', category: 'Programming & Frameworks', icon: '⏭️' },
-        { name: 'Angular', category: 'Programming & Frameworks', icon: '🅰️' },
-        { name: 'PHP', category: 'Programming & Frameworks', icon: '🐘' },
-        { name: 'Laravel', category: 'Programming & Frameworks', icon: '🌐' },
-
-        { name: 'MSSQL', category: 'Database & Data', icon: '🗄️' },
-        { name: 'SSMS', category: 'Database & Data', icon: '🧾' },
-        { name: 'ETL', category: 'Database & Data', icon: '🔄' },
-        { name: 'SSIS', category: 'Database & Data', icon: '📦' },
-        { name: 'DAX', category: 'Database & Data', icon: '📈' },
-        { name: 'SSAS', category: 'Database & Data', icon: '📊' },
-        { name: 'Oracle APEX', category: 'Database & Data', icon: '🧩' },
-        { name: 'SQL Server', category: 'Database & Data', icon: '🛢️' },
-        { name: 'Entity Framework', category: 'Database & Data', icon: '🔗' },
-
-        { name: 'Web Scraping', category: 'Analytics & Automation', icon: '🕸️' },
-        { name: 'REST APIs', category: 'Analytics & Automation', icon: '🔌' },
-        { name: 'JWT Authentication', category: 'Analytics & Automation', icon: '🔐' },
-        { name: 'Proxy Infrastructure', category: 'Analytics & Automation', icon: '🛡️' },
-        { name: 'Polly', category: 'Analytics & Automation', icon: '🛠️' },
-        { name: 'Hangfire', category: 'Analytics & Automation', icon: '⏱️' },
-        { name: 'Docker', category: 'Analytics & Automation', icon: '🐳' },
-        { name: 'GitHub Actions', category: 'Analytics & Automation', icon: '🚀' },
-
-        { name: 'Pandas', category: 'Tools & Practices', icon: '🐼' },
-        { name: 'SQLAlchemy', category: 'Tools & Practices', icon: '🧠' },
-        { name: 'pyodbc', category: 'Tools & Practices', icon: '🔧' },
-        { name: 'Selenium', category: 'Tools & Practices', icon: '🤖' },
-        { name: 'Playwright', category: 'Tools & Practices', icon: '🎭' },
-        { name: 'OLAP Cubes', category: 'Tools & Practices', icon: '🧮' },
-        { name: 'SSAS', category: 'Tools & Practices', icon: '📐' },
-        { name: 'Agile / Scrum', category: 'Tools & Practices', icon: '🌀' },
-        { name: 'Unit Testing', category: 'Tools & Practices', icon: '✅' },
-    ];
-
-    const categories = ['All Skills', 'Programming & Frameworks', 'Database & Data', 'Analytics & Automation', 'Tools & Practices'];
 
     const filteredSkills = activeFilter === 'All Skills'
         ? skillsData
         : skillsData.filter(skill => skill.category === activeFilter);
 
-    const container = {
-        hidden: { opacity: 0 },
-        show: {
-            opacity: 1,
-            transition: {
-                staggerChildren: 0.05,
-            },
-        },
-    };
-
-    const item = {
-        hidden: { opacity: 0, y: 20 },
-        show: { opacity: 1, y: 0 },
-    };
-
     return (
         <div id="skills" className="min-h-screen py-20 pt-32 px-4">
             <div className="container mx-auto px-4 sm:px-6 max-w-6xl">
-                <motion.div
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6 }}
-                    className="text-center mb-16"
-                >
+                {/* Header */}
+                <div className="text-center mb-16" data-animate="fade-up">
                     <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold mb-4">
                         <span className="bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-300">
                             Skills & Technologies
@@ -85,106 +71,56 @@ const SkillsPage = () => {
                     <p className="text-base sm:text-lg text-gray-400 max-w-4xl mx-auto leading-relaxed px-4">
                         Core expertise in full-stack development, data engineering, enterprise automation, and e-commerce analytics.
                     </p>
-                </motion.div>
+                </div>
 
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.2 }}
-                    className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-12 px-4"
-                >
+                {/* Category Filter */}
+                <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-12 px-4">
                     {categories.map((category) => (
                         <button
                             key={category}
                             onClick={() => setActiveFilter(category)}
-                            className={`px-4 sm:px-6 py-2 sm:py-2.5 rounded-full text-sm sm:text-base font-medium transition-all ${activeFilter === category
-                                ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/30'
-                                : 'bg-white/5 text-gray-300 border border-white/10 hover:bg-white/10 hover:border-blue-500/50'
-                                }`}
+                            className={`px-4 sm:px-6 py-2 sm:py-2.5 rounded-full text-sm sm:text-base font-medium transition-all duration-200 ${
+                                activeFilter === category
+                                    ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/30'
+                                    : 'bg-white/5 text-gray-300 border border-white/10 hover:bg-white/10 hover:border-blue-500/50'
+                            }`}
                         >
                             {category}
                         </button>
                     ))}
-                </motion.div>
+                </div>
 
-                <motion.div
-                    variants={container}
-                    initial="hidden"
-                    whileInView="show"
-                    viewport={{ once: true, amount: 0.1 }}
-                    key={activeFilter}
-                    className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6"
-                >
-                    {filteredSkills.map((skill, index) => (
-                        <motion.div
-                            key={`${skill.name}-${index}`}
-                            variants={item}
-                            whileHover={{
-                                scale: 1.08,
-                                y: -8,
-                                rotateY: 5,
-                                rotateX: 5,
-                            }}
-                            className="premium-card p-6 text-center cursor-default group relative overflow-hidden"
-                            style={{ transformStyle: 'preserve-3d' }}
-                        >
-                            <motion.div
-                                className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                                style={{
-                                    background: 'radial-gradient(circle at center, rgba(96, 165, 250, 0.1) 0%, transparent 70%)',
-                                }}
-                            />
-                            <motion.div
-                                className="text-5xl mb-3 relative z-10"
-                                whileHover={{
-                                    scale: 1.2,
-                                    rotate: [0, -10, 10, -10, 0],
-                                }}
-                                transition={{ duration: 0.5 }}
+                {/* Skills Grid — pure CSS, no framer-motion */}
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+                    {filteredSkills.map((skill) => {
+                        const Icon = skill.icon;
+                        return (
+                            <div
+                                key={skill.name}
+                                className="skill-card group"
                             >
-                                {skill.icon}
-                            </motion.div>
-                            <h3 className="text-sm font-semibold text-white relative z-10 group-hover:text-blue-300 transition-colors">
-                                {skill.name}
-                            </h3>
-                            <motion.div
-                                className="absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity"
-                                style={{
-                                    boxShadow: '0 0 20px rgba(96, 165, 250, 0.3), 0 0 40px rgba(96, 165, 250, 0.1)',
-                                }}
-                            />
-                        </motion.div>
-                    ))}
-                </motion.div>
+                                <div className="skill-card-icon">
+                                    <Icon size={36} />
+                                </div>
+                                <h3 className="text-sm font-semibold text-white relative z-10 group-hover:text-blue-300 transition-colors duration-200">
+                                    {skill.name}
+                                </h3>
+                                <div className="skill-card-glow" />
+                            </div>
+                        );
+                    })}
+                </div>
 
-                <motion.div
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.2 }}
-                    className="mt-16 text-center"
-                >
-                    <motion.div
-                        className="premium-card p-8 max-w-3xl mx-auto relative overflow-hidden"
-                        whileHover={{ scale: 1.02 }}
-                    >
-                        <motion.div
-                            className="absolute inset-0 opacity-30"
-                            style={{
-                                background: 'linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(168, 85, 247, 0.1) 100%)',
-                            }}
-                            animate={{
-                                backgroundPosition: ['0% 0%', '100% 100%', '0% 0%'],
-                            }}
-                            transition={{ duration: 10, repeat: Infinity }}
-                        />
+                {/* Bottom CTA */}
+                <div className="mt-16 text-center" data-animate="fade-up" style={{ animationDelay: '0.2s' }}>
+                    <div className="cta-card p-8 max-w-3xl mx-auto relative overflow-hidden">
+                        <div className="cta-card-bg" />
                         <h3 className="text-2xl font-bold mb-4 text-gradient-animated relative z-10">Continuous Learning</h3>
                         <p className="text-gray-300 leading-relaxed relative z-10">
                             I stay current with modern frameworks, data tools, and architecture patterns to deliver dependable enterprise systems.
                         </p>
-                    </motion.div>
-                </motion.div>
+                    </div>
+                </div>
             </div>
         </div>
     );

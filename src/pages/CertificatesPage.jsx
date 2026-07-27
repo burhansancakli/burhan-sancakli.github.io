@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { ExternalLink, X, Award, TrendingUp, Code, Calendar, Target, Zap, BookOpen } from 'lucide-react';
 
 const CertificatesPage = () => {
@@ -7,43 +6,13 @@ const CertificatesPage = () => {
 
     const certificates = [
         {
-            title: 'INFOSEK ONLINE 2023',
-            issuer: 'INFOSEK',
-            date: '2023',
-            description: 'Attended one of Slovenia’s largest cybersecurity conferences during the Erasmus+ exchange program.',
-            fullDescription: 'Participated in cybersecurity sessions, workshops, and networking events to strengthen security awareness and engineering best practices.',
-            skills: ['Cybersecurity', 'Threat Intelligence', 'Security Awareness'],
-            image: '/profile.jpg',
-            credentialUrl: '#',
-        },
-        {
-            title: 'Fortinet Security Day Istanbul',
-            issuer: 'Fortinet',
-            date: 'October 2025',
-            description: 'Joined industry sessions on security architecture and modern endpoint protection.',
-            fullDescription: 'Learned about enterprise network security, threat detection, and best practices for secure system design in cloud-connected applications.',
-            skills: ['Network Security', 'Endpoint Protection', 'Risk Management'],
-            image: '/profile.jpg',
-            credentialUrl: '#',
-        },
-        {
             title: 'Google Cloud Day Istanbul',
             issuer: 'Google Cloud',
             date: 'November 2025',
             description: 'Attended cloud infrastructure and data platform sessions to stay current with modern deployment patterns.',
             fullDescription: 'Explored scalable cloud architecture, serverless engineering, and data platform optimization for modern application delivery.',
             skills: ['Cloud Architecture', 'Serverless', 'Data Platforms'],
-            image: '/profile.jpg',
-            credentialUrl: '#',
-        },
-        {
-            title: 'Amazon Community Day Turkey',
-            issuer: 'Amazon',
-            date: 'May 2024',
-            description: 'Participated in developer community events focused on cloud, automation, and e-commerce technologies.',
-            fullDescription: 'Built knowledge in AWS services, e-commerce ecosystems, and automation tooling for modern web platforms.',
-            skills: ['Cloud Services', 'E-Commerce', 'Automation'],
-            image: '/profile.jpg',
+            image: '/google-cloud-logo.jpg',
             credentialUrl: '#',
         },
         {
@@ -53,7 +22,7 @@ const CertificatesPage = () => {
             description: 'Supported the development of an AI-driven customer engagement platform through national startup funding.',
             fullDescription: 'Helped design and build enterprise-grade AI and automation workflows as part of a TÜBİTAK-funded startup initiative.',
             skills: ['AI', 'Startup Funding', 'Enterprise Development'],
-            image: '/profile.jpg',
+            image: '/tubitak-logo.jpg',
             credentialUrl: '#',
         },
         {
@@ -63,36 +32,15 @@ const CertificatesPage = () => {
             description: 'Created a top student project presented officially to GS1 Slovenija.',
             fullDescription: 'Developed a certification manager application in Oracle APEX and delivered it as the best project among student groups.',
             skills: ['Oracle APEX', 'Project Leadership', 'Multi-Language Support'],
-            image: '/profile.jpg',
+            image: '/gs1-logo.jpg',
             credentialUrl: 'https://github.com/burhansancakli/GS1CertificationManager',
         },
     ];
 
-    const container = {
-        hidden: { opacity: 0 },
-        show: {
-            opacity: 1,
-            transition: {
-                staggerChildren: 0.1,
-            },
-        },
-    };
-
-    const item = {
-        hidden: { opacity: 0, y: 20 },
-        show: { opacity: 1, y: 0 },
-    };
-
     return (
         <div id="certificates" className="min-h-screen py-20 pt-32 px-4">
             <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
-                <motion.div
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6 }}
-                    className="text-center mb-16"
-                >
+                <div className="text-center mb-16" data-animate="fade-up">
                     <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold mb-4">
                         <span className="bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-300">
                             Achievements & Events
@@ -100,21 +48,15 @@ const CertificatesPage = () => {
                     </h1>
                     <div className="w-20 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto rounded-full mb-4" />
                     <p className="text-lg sm:text-xl text-gray-400 px-4">Highlights from conferences, funded projects, and academic recognition.</p>
-                </motion.div>
+                </div>
 
-                <motion.div
-                    variants={container}
-                    initial="hidden"
-                    whileInView="show"
-                    viewport={{ once: true, amount: 0.1 }}
-                    className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"
-                >
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
                     {certificates.map((cert, index) => (
-                        <motion.div
+                        <div
                             key={index}
-                            variants={item}
                             onClick={() => setSelectedCert(cert)}
-                            className="bg-white/5 border border-white/10 rounded-xl overflow-hidden hover:bg-white/10 hover:border-blue-500/50 transition-all duration-300 group flex flex-col transform hover:-translate-y-2 cursor-pointer"
+                            data-animate="fade-up"
+                            className={`cert-card stagger-${(index % 5) + 1} bg-white/5 border border-white/10 rounded-xl overflow-hidden hover:bg-white/10 hover:border-blue-500/50 transition-all duration-300 group flex flex-col transform hover:-translate-y-2 cursor-pointer`}
                         >
                             <div className="relative h-48 bg-gradient-to-br from-blue-500/20 to-purple-500/20 overflow-hidden">
                                 <img
@@ -134,28 +76,22 @@ const CertificatesPage = () => {
                                 </p>
                                 <div className="flex items-center gap-2 text-sm">
                                     <span className="text-blue-400 font-medium">{cert.issuer}</span>
-                                    <span className="text-gray-500">•</span>
+                                    <span className="text-gray-500">{'\u2022'}</span>
                                     <span className="text-gray-400">{cert.date}</span>
                                 </div>
                             </div>
-                        </motion.div>
+                        </div>
                     ))}
-                </motion.div>
+                </div>
 
-                <motion.div
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.2 }}
-                    className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 mt-16"
-                >
+                <div className="stagger-3 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 mt-16" data-animate="fade-up">
                     <div className="bg-white/5 border border-white/10 rounded-xl p-6 hover:bg-white/10 hover:border-blue-500/50 transition-all duration-300">
                         <div className="flex items-center gap-4">
                             <div className="w-12 h-12 rounded-full bg-blue-500/10 flex items-center justify-center">
                                 <Award size={24} className="text-blue-400" />
                             </div>
                             <div>
-                                <div className="text-3xl font-bold text-white">6</div>
+                                <div className="text-3xl font-bold text-white">3</div>
                                 <div className="text-sm text-gray-400">Events & Highlights</div>
                             </div>
                         </div>
@@ -196,87 +132,73 @@ const CertificatesPage = () => {
                             </div>
                         </div>
                     </div>
-                </motion.div>
+                </div>
 
-                <AnimatePresence>
-                    {selectedCert && (
-                        <motion.div
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            exit={{ opacity: 0 }}
-                            className="fixed inset-0 bg-black/80 backdrop-blur-sm z-[9999] flex items-center justify-center p-4 sm:p-6 pt-20 sm:pt-24"
-                            onClick={() => setSelectedCert(null)}
+                {selectedCert && (
+                    <div
+                        className="modal-overlay fixed inset-0 bg-black/80 backdrop-blur-sm z-[9999] flex items-center justify-center p-4 sm:p-6 pt-20 sm:pt-24"
+                        onClick={() => setSelectedCert(null)}
+                    >
+                        <div
+                            className="modal-content bg-gradient-to-br from-gray-900 to-slate-900 border border-white/20 rounded-2xl max-w-3xl w-full max-h-[80vh] sm:max-h-[75vh] overflow-y-auto"
+                            onClick={(e) => e.stopPropagation()}
                         >
-                            <motion.div
-                                initial={{ scale: 0.9, opacity: 0 }}
-                                animate={{ scale: 1, opacity: 1 }}
-                                exit={{ scale: 0.9, opacity: 0 }}
-                                onClick={(e) => e.stopPropagation()}
-                                className="bg-gradient-to-br from-gray-900 to-slate-900 border border-white/20 rounded-2xl max-w-3xl w-full max-h-[80vh] sm:max-h-[75vh] overflow-y-auto"
-                            >
-                                <div className="relative h-64 overflow-hidden rounded-t-2xl">
-                                    <img
-                                        src={selectedCert.image}
-                                        alt={selectedCert.title}
-                                        className="w-full h-full object-cover"
-                                    />
-                                    <div className="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent" />
-                                    <button
-                                        onClick={() => setSelectedCert(null)}
-                                        className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/10 backdrop-blur-lg border border-white/20 flex items-center justify-center hover:bg-white/20 transition-colors z-10"
+                            <div className="relative h-64 overflow-hidden rounded-t-2xl">
+                                <img
+                                    src={selectedCert.image}
+                                    alt={selectedCert.title}
+                                    className="w-full h-full object-cover"
+                                />
+                                <div className="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent" />
+                                <button
+                                    onClick={() => setSelectedCert(null)}
+                                    className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/10 backdrop-blur-lg border border-white/20 flex items-center justify-center hover:bg-white/20 transition-colors z-10"
+                                >
+                                    <X size={20} />
+                                </button>
+                            </div>
+
+                            <div className="p-4 sm:p-6">
+                                <h2 className="text-3xl font-bold mb-2 text-white">{selectedCert.title}</h2>
+                                <div className="flex items-center gap-2 mb-4">
+                                    <span className="text-blue-400 font-medium text-lg">{selectedCert.issuer}</span>
+                                    <span className="text-gray-500">{'\u2022'}</span>
+                                    <span className="text-gray-400">{selectedCert.date}</span>
+                                </div>
+                                <div className="mb-5">
+                                    <h3 className="text-lg font-semibold text-blue-400 mb-2">About</h3>
+                                    <p className="text-gray-300 leading-relaxed text-sm">{selectedCert.fullDescription}</p>
+                                </div>
+                                <div className="mb-5">
+                                    <h3 className="text-lg font-semibold text-blue-400 mb-2">Skills Gained</h3>
+                                    <div className="flex flex-wrap gap-2">
+                                        {selectedCert.skills.map((skill, index) => (
+                                            <span
+                                                key={index}
+                                                className="px-3 py-1.5 rounded-lg bg-blue-500/10 text-blue-300 border border-blue-500/30 text-xs font-medium"
+                                            >
+                                                {skill}
+                                            </span>
+                                        ))}
+                                    </div>
+                                </div>
+                                <div className="pt-4 border-t border-white/10">
+                                    <a
+                                        href={selectedCert.credentialUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="w-full px-5 py-2.5 bg-blue-600 hover:bg-blue-700 rounded-lg font-medium flex items-center justify-center gap-2 transition-colors text-sm"
                                     >
-                                        <X size={20} />
-                                    </button>
+                                        <ExternalLink size={16} />
+                                        Verify Achievement
+                                    </a>
                                 </div>
+                            </div>
+                        </div>
+                    </div>
+                )}
 
-                                <div className="p-4 sm:p-6">
-                                    <h2 className="text-3xl font-bold mb-2 text-white">{selectedCert.title}</h2>
-                                    <div className="flex items-center gap-2 mb-4">
-                                        <span className="text-blue-400 font-medium text-lg">{selectedCert.issuer}</span>
-                                        <span className="text-gray-500">•</span>
-                                        <span className="text-gray-400">{selectedCert.date}</span>
-                                    </div>
-                                    <div className="mb-5">
-                                        <h3 className="text-lg font-semibold text-blue-400 mb-2">About</h3>
-                                        <p className="text-gray-300 leading-relaxed text-sm">{selectedCert.fullDescription}</p>
-                                    </div>
-                                    <div className="mb-5">
-                                        <h3 className="text-lg font-semibold text-blue-400 mb-2">Skills Gained</h3>
-                                        <div className="flex flex-wrap gap-2">
-                                            {selectedCert.skills.map((skill, index) => (
-                                                <span
-                                                    key={index}
-                                                    className="px-3 py-1.5 rounded-lg bg-blue-500/10 text-blue-300 border border-blue-500/30 text-xs font-medium"
-                                                >
-                                                    {skill}
-                                                </span>
-                                            ))}
-                                        </div>
-                                    </div>
-                                    <div className="pt-4 border-t border-white/10">
-                                        <a
-                                            href={selectedCert.credentialUrl}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="w-full px-5 py-2.5 bg-blue-600 hover:bg-blue-700 rounded-lg font-medium flex items-center justify-center gap-2 transition-colors text-sm"
-                                        >
-                                            <ExternalLink size={16} />
-                                            Verify Achievement
-                                        </a>
-                                    </div>
-                                </div>
-                            </motion.div>
-                        </motion.div>
-                    )}
-                </AnimatePresence>
-
-                <motion.div
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.2 }}
-                    className="mt-16"
-                >
+                <div className="stagger-4 mt-16" data-animate="fade-up">
                     <div className="relative bg-gradient-to-br from-blue-500/10 via-purple-500/10 to-pink-500/10 border border-white/20 rounded-2xl p-8 overflow-hidden">
                         <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl" />
                         <div className="absolute bottom-0 left-0 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl" />
@@ -315,7 +237,7 @@ const CertificatesPage = () => {
                             </div>
                         </div>
                     </div>
-                </motion.div>
+                </div>
             </div>
         </div>
     );
