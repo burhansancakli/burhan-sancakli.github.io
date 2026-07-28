@@ -74,7 +74,7 @@ const ResumePage = () => {
             [Object.values(t.resume.skillCats)[0]]: ['C#', '.NET', 'Python', 'Django', 'PHP', 'Laravel', 'Next.js', 'React.js', 'Angular'],
             [Object.values(t.resume.skillCats)[1]]: ['MSSQL', 'SSMS', 'ETL', 'SSIS', 'DAX', 'SSAS', 'Oracle APEX', 'SQL Server', 'Entity Framework Core'],
             [Object.values(t.resume.skillCats)[2]]: ['REST APIs', 'JWT Authentication', 'Web Scraping', 'Proxy Infrastructure', 'Polly', 'Hangfire', 'Docker', 'GitHub Actions'],
-            [Object.values(t.resume.skillCats)[3]]: ['pandas', 'SQLAlchemy', 'pyodbc', 'Power BI', 'Tableau', 'OLAP', 'SSAS', 'Selenium', 'Playwright'],
+            [Object.values(t.resume.skillCats)[3]]: ['pandas', 'SQLAlchemy', 'pyodbc', 'Power BI', 'Tableau', 'OLAP', 'Selenium', 'Playwright'],
             [Object.values(t.resume.skillCats)[4]]: [lang === 'de' ? 'Englisch (Fortgeschritten, IELTS C1)' : 'English (Advanced, IELTS C1)', lang === 'de' ? 'Deutsch (Mittelstufe, B2)' : 'German (Intermediate, B2)', lang === 'de' ? 'Türkisch (Muttersprache)' : 'Turkish (Native)'],
         },
         certifications: [

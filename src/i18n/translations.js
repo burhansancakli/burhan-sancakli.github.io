@@ -61,6 +61,12 @@ const translations = {
             industryStandardsText: 'Aufrechterhaltung hoher Engineering- und Qualitätsstandards in jedem Projekt.',
             impactfulDelivery: 'Wirkungsvolle Umsetzung',
             impactfulDeliveryText: 'Lösungen, die die Leistung, Stabilität und Skalierbarkeit des Unternehmens verbessern.',
+            // Event data - DE
+            events: [
+                { title: 'Google Cloud Day Istanbul', desc: 'Teilnahme an Sessions zu Cloud-Infrastruktur und Datenplattformen, um mit modernen Deployment-Mustern aktuell zu bleiben.', fullDesc: 'Erkundung skalierbarer Cloud-Architektur, Serverless-Engineering und Datenplattform-Optimierung für moderne Anwendungsbereitstellung.', skills: ['Cloud-Architektur', 'Serverless', 'Datenplattformen'] },
+                { title: 'TÜBITAK Förderprogramm für KMU-F&E-Startups', desc: 'Unterstützung der Entwicklung einer KI-gestützten Customer-Engagement-Plattform durch nationale Startup-Förderung.', fullDesc: 'Mitwirkung an der Konzeption und Entwicklung von Enterprise-KI- und Automatisierungsworkflows im Rahmen eines TÜBITAK-geförderten Startup-Projekts.', skills: ['KI', 'Startup-Förderung', 'Enterprise-Entwicklung'] },
+                { title: 'GS1 Certification Manager Projekt', desc: 'Erstellung eines ausgezeichneten Studentenprojekts, das offiziell bei GS1 Slovenija präsentiert wurde.', fullDesc: 'Entwicklung einer Zertifizierungsmanager-Anwendung in Oracle APEX als bestes Projekt der Studentengruppen.', skills: ['Oracle APEX', 'Projektleitung', 'Mehrsprachigkeit'] },
+            ],
         },
 
         // ResumePage
@@ -143,12 +149,6 @@ const translations = {
             },
             cert1: 'TÜBITAK Förderprogramm für KMU-F&E-Startups',
             cert2: 'GS1 Certification Manager – Ausgezeichnetes Projekt',
-            // Event data - DE
-            events: [
-                { title: 'Google Cloud Day Istanbul', desc: 'Teilnahme an Sessions zu Cloud-Infrastruktur und Datenplattformen, um mit modernen Deployment-Mustern aktuell zu bleiben.', fullDesc: 'Erkundung skalierbarer Cloud-Architektur, Serverless-Engineering und Datenplattform-Optimierung für moderne Anwendungsbereitstellung.', skills: ['Cloud-Architektur', 'Serverless', 'Datenplattformen'] },
-                { title: 'TÜBITAK Förderprogramm für KMU-F&E-Startups', desc: 'Unterstützung der Entwicklung einer KI-gestützten Customer-Engagement-Plattform durch nationale Startup-Förderung.', fullDesc: 'Mitwirkung an der Konzeption und Entwicklung von Enterprise-KI- und Automatisierungsworkflows im Rahmen eines TÜBITAK-geförderten Startup-Projekts.', skills: ['KI', 'Startup-Förderung', 'Enterprise-Entwicklung'] },
-                { title: 'GS1 Certification Manager Projekt', desc: 'Erstellung eines ausgezeichneten Studentenprojekts, das offiziell bei GS1 Slovenija präsentiert wurde.', fullDesc: 'Entwicklung einer Zertifizierungsmanager-Anwendung in Oracle APEX als bestes Projekt der Studentengruppen.', skills: ['Oracle APEX', 'Projektleitung', 'Mehrsprachigkeit'] },
-            ],
         },
 
         // ProjectsPage
@@ -266,6 +266,12 @@ const translations = {
             industryStandardsText: 'Maintaining high engineering and quality standards across every project.',
             impactfulDelivery: 'Impactful Delivery',
             impactfulDeliveryText: 'Delivering solutions that improve business performance, stability, and scale.',
+            // Event data - EN
+            events: [
+                { title: 'Google Cloud Day Istanbul', desc: 'Attended cloud infrastructure and data platform sessions to stay current with modern deployment patterns.', fullDesc: 'Explored scalable cloud architecture, serverless engineering, and data platform optimization for modern application delivery.', skills: ['Cloud Architecture', 'Serverless', 'Data Platforms'] },
+                { title: 'TÜBİTAK SME R&D Startup Support', desc: 'Supported the development of an AI-driven customer engagement platform through national startup funding.', fullDesc: 'Helped design and build enterprise-grade AI and automation workflows as part of a TÜBİTAK-funded startup initiative.', skills: ['AI', 'Startup Funding', 'Enterprise Development'] },
+                { title: 'GS1 Certification Manager Project', desc: 'Created a top student project presented officially to GS1 Slovenija.', fullDesc: 'Developed a certification manager application in Oracle APEX and delivered it as the best project among student groups.', skills: ['Oracle APEX', 'Project Leadership', 'Multi-Language Support'] },
+            ],
         },
 
         // ResumePage
@@ -368,12 +374,6 @@ const translations = {
             },
             cert1: 'TÜBİTAK SME R&D Startup Support Program',
             cert2: 'GS1 Certification Manager – Selected Project',
-            // Event data - EN
-            events: [
-                { title: 'Google Cloud Day Istanbul', desc: 'Attended cloud infrastructure and data platform sessions to stay current with modern deployment patterns.', fullDesc: 'Explored scalable cloud architecture, serverless engineering, and data platform optimization for modern application delivery.', skills: ['Cloud Architecture', 'Serverless', 'Data Platforms'] },
-                { title: 'TÜBİTAK SME R&D Startup Support', desc: 'Supported the development of an AI-driven customer engagement platform through national startup funding.', fullDesc: 'Helped design and build enterprise-grade AI and automation workflows as part of a TÜBİTAK-funded startup initiative.', skills: ['AI', 'Startup Funding', 'Enterprise Development'] },
-                { title: 'GS1 Certification Manager Project', desc: 'Created a top student project presented officially to GS1 Slovenija.', fullDesc: 'Developed a certification manager application in Oracle APEX and delivered it as the best project among student groups.', skills: ['Oracle APEX', 'Project Leadership', 'Multi-Language Support'] },
-            ],
         },
 
         // ProjectsPage
