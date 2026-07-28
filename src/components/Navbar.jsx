@@ -17,7 +17,7 @@ const Navbar = () => {
     ];
 
     const socialIcons = [
-        { icon: Linkedin, href: 'https://www.linkedin.com/in/burhan-sancakli/', label: 'LinkedIn' },
+        { icon: Linkedin, href: 'https://linkedin.com/in/burhansancakli', label: 'LinkedIn' },
         { icon: Github, href: 'https://github.com/burhansancakli/', label: 'GitHub' },
         { icon: Mail, href: 'mailto:burhan.sancakli@gmail.com', label: 'Email' },
     ];

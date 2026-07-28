@@ -3,136 +3,83 @@ import { Download, Mail, MapPin, Linkedin, Github, Briefcase, GraduationCap, Awa
 import { useLang } from '../i18n/LanguageContext';
 
 const ResumePage = () => {
-    const { t } = useLang();
+    const { t, lang } = useLang();
 
     const resumeData = {
         personal: {
             name: 'Burhan Sancaklı',
-            title: 'Senior Full-Stack Software Engineer',
+            title: lang === 'de' ? 'Senior Full-Stack Software-Entwickler' : 'Senior Full-Stack Software Engineer',
             email: 'burhan.sancakli@gmail.com',
-            linkedin: 'https://www.linkedin.com/in/burhan-sancakli/',
+            linkedin: 'https://linkedin.com/in/burhansancakli',
             github: 'https://github.com/burhansancakli/',
             location: 'Rostock, Germany',
         },
-        summary: 'Senior Full-Stack Software Engineer with almost 5 years of professional experience in frontend development, backend systems, data engineering, ETL pipelines, and large-scale web scraping solutions. Experienced in building scalable systems for enterprise e-commerce analytics, AI-assisted automation, and interactive reporting applications.',
         experience: [
             {
-                title: 'Software Support Specialist / Full-Stack Engineer',
+                title: t.resume.exp1Title,
                 company: 'Singularity Software Technologies',
-                period: 'August 2021 – March 2026',
+                period: 'August 2021 – März 2026',
                 location: 'Rostock, Germany',
-                description: 'Started as Software Support Specialist and evolved into Full-Stack Engineering, contributing to enterprise-scale projects across analytics, scraping, backend migration, and AI-assisted platforms.',
-                achievements: [
-                    'Developed scalable frontend and backend systems for enterprise SaaS applications.',
-                    'Built advanced web scraping infrastructure and data ingestion pipelines.',
-                    'Designed ETL solutions and data processing workflows for marketplace analytics.',
-                    'Implemented REST APIs, business logic, authentication, and authorization.',
-                    'Optimized production deployment, performance, and automated testing with xUnit.',
-                ],
+                description: t.resume.exp1Desc,
+                achievements: [t.resume.exp1a1, t.resume.exp1a2, t.resume.exp1a3, t.resume.exp1a4, t.resume.exp1a5],
             },
             {
-                title: 'IT Support Specialist',
+                title: t.resume.exp2Title,
                 company: 'Esfagrup',
-                period: 'June 2021 – August 2021',
+                period: 'Juni 2021 – August 2021',
                 location: 'Rostock, Germany',
-                description: 'Part-time support role handling software and hardware operations while gaining hands-on experience in system maintenance and customer communication.',
-                achievements: [
-                    'Provided technical support for internal systems and end-user issues.',
-                    'Performed hardware maintenance and software troubleshooting.',
-                    'Assisted with deployment, configuration, and operational readiness.',
-                ],
+                description: t.resume.exp2Desc,
+                achievements: [t.resume.exp2a1, t.resume.exp2a2, t.resume.exp2a3],
             },
             {
-                title: 'Junior Software Developer (High School Internship)',
+                title: t.resume.exp3Title,
                 company: 'Orgino Medya Tanıtım',
-                period: 'July 2019 – September 2019',
+                period: 'Juli 2019 – September 2019',
                 location: 'Istanbul, Turkey',
-                description: 'Developed automation tools to migrate web pages for a government ministry using Python, Selenium, and web scraping techniques.',
-                achievements: [
-                    'Automated web page migration workflows for local government projects.',
-                    'Implemented browser automation and data extraction using Selenium.',
-                    'Delivered faster migration results and reduced manual effort.',
-                ],
+                description: t.resume.exp3Desc,
+                achievements: [t.resume.exp3a1, t.resume.exp3a2, t.resume.exp3a3],
             },
         ],
         education: [
             {
                 degree: 'M.Sc. Computer Science International',
-                institution: 'University of Rostock',
-                period: 'April 2026 – Present',
+                institution: 'Universität Rostock',
+                period: 'April 2026 – heute',
                 location: 'Rostock, Germany',
-                details: [
-                    'Machine Learning Algorithms',
-                    'Big Data Processing',
-                    'Data Warehouse Systems',
-                ],
+                details: [t.resume.edu1Details],
             },
             {
-                degree: 'B.Sc. Software Engineering (English)',
-                institution: 'Nişantaşı University',
+                degree: 'B.Sc. Software Engineering (Englisch)',
+                institution: 'Nişantaşı Üniversitesi',
                 period: '2020 – 2024',
                 location: 'Istanbul, Turkey',
-                details: [
-                    'GPA: 3.32',
-                    'Worked full-time while continuing formal education',
-                    'Developed internal university platforms for the rectorate',
-                ],
+                details: [t.resume.edu2Details],
             },
             {
-                degree: 'B.Sc. Computer Science (Double Major)',
-                institution: 'Nişantaşı University',
+                degree: 'B.Sc. Computer Science (Doppelstudium)',
+                institution: 'Nişantaşı Üniversitesi',
                 period: '2021 – 2025',
                 location: 'Istanbul, Turkey',
-                details: ['Double major coursework in Software Engineering and Computer Science'],
+                details: [t.resume.edu3Details],
             },
             {
-                degree: 'Erasmus+ Exchange Program',
-                institution: 'University of Maribor',
-                period: 'February 2023 – July 2023',
+                degree: 'Erasmus+ Austauschprogramm',
+                institution: 'Universität Maribor',
+                period: 'Februar 2023 – Juli 2023',
                 location: 'Maribor, Slovenia',
-                details: ['Implemented GS1 Certification Manager and presented to GS1 Slovenija'],
+                details: [t.resume.edu4Details],
             },
         ],
         skills: {
-            'Programming & Frameworks': ['C#', '.NET', 'Python', 'Django', 'PHP', 'Laravel', 'Next.js', 'React.js', 'Angular'],
-            'Database & Data Technologies': ['MSSQL', 'SSMS', 'ETL', 'SSIS', 'DAX', 'SSAS', 'Oracle APEX', 'SQL Server', 'Entity Framework Core'],
-            'Engineering & Automation': ['REST APIs', 'JWT Authentication', 'Web Scraping', 'Proxy Infrastructure', 'Polly', 'Hangfire', 'Docker', 'GitHub Actions'],
-            'Analytics & BI': ['pandas', 'SQLAlchemy', 'pyodbc', 'Power BI', 'Tableau', 'OLAP', 'SSAS', 'Selenium', 'Playwright'],
-            'Languages': ['English (Advanced, IELTS C1)', 'German (Intermediate, B2)', 'Turkish (Native)'],
+            [Object.values(t.resume.skillCats)[0]]: ['C#', '.NET', 'Python', 'Django', 'PHP', 'Laravel', 'Next.js', 'React.js', 'Angular'],
+            [Object.values(t.resume.skillCats)[1]]: ['MSSQL', 'SSMS', 'ETL', 'SSIS', 'DAX', 'SSAS', 'Oracle APEX', 'SQL Server', 'Entity Framework Core'],
+            [Object.values(t.resume.skillCats)[2]]: ['REST APIs', 'JWT Authentication', 'Web Scraping', 'Proxy Infrastructure', 'Polly', 'Hangfire', 'Docker', 'GitHub Actions'],
+            [Object.values(t.resume.skillCats)[3]]: ['pandas', 'SQLAlchemy', 'pyodbc', 'Power BI', 'Tableau', 'OLAP', 'SSAS', 'Selenium', 'Playwright'],
+            [Object.values(t.resume.skillCats)[4]]: [lang === 'de' ? 'Englisch (Fortgeschritten, IELTS C1)' : 'English (Advanced, IELTS C1)', lang === 'de' ? 'Deutsch (Mittelstufe, B2)' : 'German (Intermediate, B2)', lang === 'de' ? 'Türkisch (Muttersprache)' : 'Turkish (Native)'],
         },
         certifications: [
-            {
-                name: 'TÜBİTAK SME R&D Startup Support Program',
-                issuer: 'TÜBİTAK',
-                date: '2026',
-            },
-            {
-                name: 'GS1 Certification Manager Selected Project',
-                issuer: 'University of Maribor',
-                date: '2023',
-            },
-            {
-                name: 'INFOSEK ONLINE 2023 Attendance',
-                issuer: 'INFOSEK',
-                date: '2023',
-            },
-        ],
-        projects: [
-            {
-                name: 'Datawarehouse Ingestion & Integration System',
-                tech: 'C#, ASP.NET Core, Python, SQL Server',
-                description: 'Built the ingestion layer for a data warehouse integrating multiple marketplaces and APIs.',
-            },
-            {
-                name: 'Commersee',
-                tech: 'React.js, Next.js, Django, .NET, MSSQL',
-                description: 'Enterprise analytics platform for e-commerce clients with scraping, ETL, and reporting solutions.',
-            },
-            {
-                name: 'Ranswer (Engage360)',
-                tech: 'ASP.NET Core, EF Core, OpenAI, Vector Search',
-                description: 'AI-driven customer engagement platform with RAG, marketplace sync, and moderation workflows.',
-            },
+            { name: t.resume.cert1, issuer: 'TÜBİTAK', date: '2026' },
+            { name: t.resume.cert2, issuer: 'Universität Maribor', date: '2023' },
         ],
     };
 
@@ -150,6 +97,7 @@ const ResumePage = () => {
                 </div>
 
                 <div className="space-y-8">
+                    {/* Personal Info */}
                     <div className="bg-white/5 border border-white/10 rounded-2xl p-8 stagger-1" data-animate="fade-up">
                         <div className="max-w-3xl mx-auto">
                             <h2 className="text-4xl font-bold text-white mb-2">{resumeData.personal.name}</h2>
@@ -166,18 +114,19 @@ const ResumePage = () => {
                                 </div>
                                 <a href={resumeData.personal.linkedin} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-gray-300 hover:text-blue-400 transition-colors">
                                     <Linkedin size={18} />
-                                    <span className="text-sm">LinkedIn Profile</span>
+                                    <span className="text-sm">{t.resume.linkedinProfile}</span>
                                 </a>
                                 <a href={resumeData.personal.github} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-gray-300 hover:text-blue-400 transition-colors">
                                     <Github size={18} />
-                                    <span className="text-sm">GitHub Profile</span>
+                                    <span className="text-sm">{t.resume.githubProfile}</span>
                                 </a>
                             </div>
 
-                            <p className="text-gray-300 leading-relaxed">{resumeData.summary}</p>
+                            <p className="text-gray-300 leading-relaxed">{t.resume.summary}</p>
                         </div>
                     </div>
 
+                    {/* Experience */}
                     <div className="bg-white/5 border border-white/10 rounded-2xl p-8 stagger-2" data-animate="fade-up">
                         <div className="flex items-center gap-3 mb-6">
                             <div className="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center">
@@ -206,6 +155,7 @@ const ResumePage = () => {
                         ))}
                     </div>
 
+                    {/* Education */}
                     <div className="bg-white/5 border border-white/10 rounded-2xl p-8 stagger-3" data-animate="fade-up">
                         <div className="flex items-center gap-3 mb-6">
                             <div className="w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center">
@@ -234,6 +184,7 @@ const ResumePage = () => {
                         ))}
                     </div>
 
+                    {/* Skills */}
                     <div className="bg-white/5 border border-white/10 rounded-2xl p-8 stagger-4" data-animate="fade-up">
                         <div className="flex items-center gap-3 mb-6">
                             <div className="w-10 h-10 rounded-full bg-green-500/20 flex items-center justify-center">
@@ -258,6 +209,7 @@ const ResumePage = () => {
                         </div>
                     </div>
 
+                    {/* Achievements */}
                     <div className="bg-white/5 border border-white/10 rounded-2xl p-8 stagger-5" data-animate="fade-up">
                         <div className="flex items-center gap-3 mb-6">
                             <div className="w-10 h-10 rounded-full bg-orange-500/20 flex items-center justify-center">
@@ -277,6 +229,7 @@ const ResumePage = () => {
                         </div>
                     </div>
 
+                    {/* Download */}
                     <div className="bg-white/5 border border-white/10 rounded-2xl p-8" data-animate="fade-up">
                         <div className="text-center mb-6">
                             <h3 className="text-2xl font-bold text-white mb-4">{t.resume.downloadTitle}</h3>

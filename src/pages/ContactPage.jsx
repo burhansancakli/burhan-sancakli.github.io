@@ -37,7 +37,7 @@ const ContactPage = () => {
 
     const socialLinks = [
         { icon: Github, label: 'GitHub', href: 'https://github.com/burhansancakli/' },
-        { icon: Linkedin, label: 'LinkedIn', href: 'https://www.linkedin.com/in/burhan-sancakli/' },
+        { icon: Linkedin, label: 'LinkedIn', href: 'https://linkedin.com/in/burhansancakli' },
         { icon: Mail, label: 'Email', href: 'mailto:burhan.sancakli@gmail.com' },
     ];
 

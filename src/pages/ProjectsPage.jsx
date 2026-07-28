@@ -9,8 +9,8 @@ const ProjectsPage = () => {
     const displayProjects = [
         {
             title: 'Datawarehouse Ingestion & Integration System',
-            description: 'API-driven ingestion layer for an enterprise data warehouse, integrating multiple marketplace sources with scalable ETL pipelines.',
-            about: 'Designed and built a resilient data integration system for marketplace APIs, ETL batch processing, and SQL Server ingestion to support enterprise analytics workloads.',
+            description: t.projects.data[0].desc,
+            about: t.projects.data[0].about,
             keyFeatures: [
                 'Marketplace integrations for Trendyol, Hepsiburada, Pazarama, Entegra',
                 'Recurring background jobs with Hangfire and ASP.NET Core',
@@ -26,8 +26,8 @@ const ProjectsPage = () => {
         },
         {
             title: 'Commersee',
-            description: 'Enterprise e-commerce analytics platform delivering interactive reporting and data-driven insights for market-leading brands.',
-            about: 'Built a data-intensive analytics product supporting scraping, ETL, backend migration, and modern React/Next.js frontend architecture for enterprise clients.',
+            description: t.projects.data[1].desc,
+            about: t.projects.data[1].about,
             keyFeatures: [
                 'Marketplace scraping infrastructure for Amazon, Trendyol, Hepsiburada, Getir, and more',
                 'Django and .NET backend migration with scalable API services',
@@ -43,8 +43,8 @@ const ProjectsPage = () => {
         },
         {
             title: 'Ranswer (Engage360)',
-            description: 'AI-powered customer engagement platform with marketplace integration and RAG-enabled answer generation.',
-            about: 'Developed backend infrastructure for an AI-driven Q&A automation platform, including marketplace sync, vector search, and moderation workflows.',
+            description: t.projects.data[2].desc,
+            about: t.projects.data[2].about,
             keyFeatures: [
                 'Marketplace API integrations for Trendyol, Hepsiburada, Pazarama',
                 'Retrieval-augmented generation for contextual AI responses',
@@ -60,8 +60,8 @@ const ProjectsPage = () => {
         },
         {
             title: 'IRIS — Warehouse & E-Commerce Operations',
-            description: 'Warehouse operations platform optimized for order intake, packing, printing, handheld terminal workflows, and inventory control.',
-            about: 'Modernized a legacy warehouse platform, stabilized backend workflows, improved UI usability, and extended fulfillment and printing processes for daily operations.',
+            description: t.projects.data[3].desc,
+            about: t.projects.data[3].about,
             keyFeatures: [
                 'Order intake and task assignment for handheld terminals',
                 'Invoice, batch handling, and printing workflow automation',
@@ -77,8 +77,8 @@ const ProjectsPage = () => {
         },
         {
             title: 'Smartbill – Trendyol Romania Invoice Integration',
-            description: 'FinTech integration module for automated invoice creation between Smartbill and Trendyol Romania.',
-            about: 'Created a FinTech integration module for Smartbill to work with Trendyol Romania. It allows Smartbill to automatically create invoices for orders coming from Trendyol Romania, then uploads the invoice created back into Trendyol Romania.',
+            description: t.projects.data[4].desc,
+            about: t.projects.data[4].about,
             keyFeatures: [
                 'Automated invoice creation from Trendyol Romania orders',
                 'Bidirectional sync between Smartbill and Trendyol Romania',
@@ -93,8 +93,8 @@ const ProjectsPage = () => {
         },
         {
             title: 'Getir Warehouse Scraper',
-            description: 'Reverse-engineered mobile APIs to collect warehouse data for a large consumer delivery platform in Turkey.',
-            about: 'Built a robust scraper using mobile API analysis and automation techniques to gather warehouse inventory and log data from Getir operations.',
+            description: t.projects.data[5].desc,
+            about: t.projects.data[5].about,
             keyFeatures: [
                 'Mobile API reverse engineering for Getir',
                 'Warehouse data collection at scale',

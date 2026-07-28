@@ -78,7 +78,7 @@ const HomePage = () => {
                         >
                             {[
                                 { icon: Github, href: 'https://github.com/burhansancakli/', label: 'GitHub' },
-                                { icon: Linkedin, href: 'https://www.linkedin.com/in/burhan-sancakli/', label: 'LinkedIn' },
+                                { icon: Linkedin, href: 'https://linkedin.com/in/burhansancakli', label: 'LinkedIn' },
                                 { icon: Mail, href: 'mailto:burhan.sancakli@gmail.com', label: 'Email' },
                             ].map((social, index) => (
                                 <a

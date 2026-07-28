@@ -164,7 +164,7 @@ const AboutPage = () => {
                                     <Linkedin size={20} className="text-blue-400" />
                                     <div>
                                         <p className="text-xs text-gray-400">LinkedIn</p>
-                                        <a href="https://www.linkedin.com/in/burhan-sancakli/" target="_blank" rel="noopener noreferrer" className="text-white hover:text-blue-400 transition-colors">
+                                        <a href="https://linkedin.com/in/burhansancakli" target="_blank" rel="noopener noreferrer" className="text-white hover:text-blue-400 transition-colors">
                                             linkedin.com/in/burhan-sancakli
                                         </a>
                                     </div>
