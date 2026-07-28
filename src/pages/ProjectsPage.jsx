@@ -201,11 +201,11 @@ const ProjectsPage = () => {
                         <div className="p-4 sm:p-6">
                             <h2 className="text-3xl font-bold mb-4 text-white">{selectedProject.title}</h2>
                             <div className="mb-5">
-                                <h3 className="text-lg font-semibold text-blue-400 mb-2">About Project</h3>
+                                <h3 className="text-lg font-semibold text-blue-400 mb-2">{t.projects.aboutProject}</h3>
                                 <p className="text-gray-300 leading-relaxed text-sm">{selectedProject.about}</p>
                             </div>
                             <div className="mb-5">
-                                <h3 className="text-lg font-semibold text-blue-400 mb-2">Key Features</h3>
+                                <h3 className="text-lg font-semibold text-blue-400 mb-2">{t.projects.keyFeatures}</h3>
                                 <ul className="space-y-1.5">
                                     {selectedProject.keyFeatures.map((feature, index) => (
                                         <li key={index} className="flex items-start text-gray-300 text-sm">
@@ -216,7 +216,7 @@ const ProjectsPage = () => {
                                 </ul>
                             </div>
                             <div className="mb-5">
-                                <h3 className="text-lg font-semibold text-blue-400 mb-2">Technologies Used</h3>
+                                <h3 className="text-lg font-semibold text-blue-400 mb-2">{t.projects.technologiesUsed}</h3>
                                 <div className="flex flex-wrap gap-2">
                                     {selectedProject.technologies.map((tech, index) => (
                                         <span

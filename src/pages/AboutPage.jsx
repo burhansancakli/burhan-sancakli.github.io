@@ -3,7 +3,7 @@ import { Mail, MapPin, Linkedin, Github, Code, Award, Briefcase, GraduationCap, 
 import { useLang } from '../i18n/LanguageContext';
 
 const AboutPage = () => {
-    const { t } = useLang();
+    const { t, lang } = useLang();
     return (
         <div id="about" className="min-h-screen py-20 pt-32 px-4">
             <div className="container mx-auto px-4 sm:px-6 max-w-6xl">
@@ -144,7 +144,7 @@ const AboutPage = () => {
                                 <div className="flex items-center gap-3">
                                     <Mail size={20} className="text-blue-400" />
                                     <div>
-                                        <p className="text-xs text-gray-400">Email</p>
+                                        <p className="text-xs text-gray-400">{lang === "de" ? "E-Mail" : "Email"}</p>
                                         <a href="mailto:burhan.sancakli@gmail.com" className="text-white hover:text-blue-400 transition-colors">
                                             burhan.sancakli@gmail.com
                                         </a>
@@ -153,8 +153,8 @@ const AboutPage = () => {
                                 <div className="flex items-center gap-3">
                                     <MapPin size={20} className="text-purple-400" />
                                     <div>
-                                        <p className="text-xs text-gray-400">Location</p>
-                                        <p className="text-white">Rostock, Germany</p>
+                                        <p className="text-xs text-gray-400">{lang === "de" ? "Standort" : "Location"}</p>
+                                        <p className="text-white">Rostock</p>
                                     </div>
                                 </div>
                             </div>
@@ -165,7 +165,7 @@ const AboutPage = () => {
                                     <div>
                                         <p className="text-xs text-gray-400">LinkedIn</p>
                                         <a href="https://linkedin.com/in/burhansancakli" target="_blank" rel="noopener noreferrer" className="text-white hover:text-blue-400 transition-colors">
-                                            linkedin.com/in/burhan-sancakli
+                                            linkedin.com/in/burhansancakli
                                         </a>
                                     </div>
                                 </div>

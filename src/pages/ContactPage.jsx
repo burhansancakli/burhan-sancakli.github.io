@@ -32,7 +32,7 @@ const ContactPage = () => {
     const contactInfo = [
         { icon: Mail, label: 'Email', value: 'burhan.sancakli@gmail.com', href: 'mailto:burhan.sancakli@gmail.com' },
         { icon: Phone, label: 'Phone', value: '+49 15510 988 173', href: 'tel:+491****8173' },
-        { icon: MapPin, label: 'Location', value: 'Rostock, Germany', href: '#' },
+        { icon: MapPin, label: 'Location', value: 'Rostock', href: '#' },
     ];
 
     const socialLinks = [
