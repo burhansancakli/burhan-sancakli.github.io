@@ -1,17 +1,19 @@
 import React, { useState, useEffect } from 'react';
-import { Github, Linkedin, Mail } from 'lucide-react';
+import { Github, Linkedin, Mail, Globe } from 'lucide-react';
+import { useLang } from '../i18n/LanguageContext';
 
 const Navbar = () => {
     const [activeSection, setActiveSection] = useState('home');
+    const { lang, toggleLang, t } = useLang();
 
     const navItems = [
-        { name: 'Home', id: 'home', icon: 'fa-sparkles' },
-        { name: 'Projects', id: 'projects', icon: 'fa-code' },
-        { name: 'Skills', id: 'skills', icon: 'fa-wrench' },
-        { name: 'Certificates', id: 'certificates', icon: 'fa-certificate' },
-        { name: 'Resume', id: 'resume', icon: 'fa-file-alt' },
-        { name: 'About', id: 'about', icon: 'fa-user' },
-        { name: 'Contact', id: 'contact', icon: 'fa-envelope' },
+        { name: t.nav.home, id: 'home', icon: 'fa-sparkles' },
+        { name: t.nav.projects, id: 'projects', icon: 'fa-code' },
+        { name: t.nav.skills, id: 'skills', icon: 'fa-wrench' },
+        { name: t.nav.certificates, id: 'certificates', icon: 'fa-certificate' },
+        { name: t.nav.resume, id: 'resume', icon: 'fa-file-alt' },
+        { name: t.nav.about, id: 'about', icon: 'fa-user' },
+        { name: t.nav.contact, id: 'contact', icon: 'fa-envelope' },
     ];
 
     const socialIcons = [
@@ -45,7 +47,7 @@ const Navbar = () => {
         });
 
         return () => observer.disconnect();
-    }, []);
+    }, [lang]);
 
     const handleNavClick = (e, id) => {
         e.preventDefault();
@@ -68,7 +70,6 @@ const Navbar = () => {
                             onClick={(e) => handleNavClick(e, item.id)}
                             className={`nav-link ${activeSection === item.id ? 'active' : ''}`}
                         >
-                            <i className={`fas ${item.icon}`}></i>
                             <span>{item.name}</span>
                         </a>
                     ))}
@@ -89,6 +90,17 @@ const Navbar = () => {
                             </a>
                         );
                     })}
+
+                    {/* Language Toggle Button */}
+                    <button
+                        onClick={toggleLang}
+                        className="social-icon lang-toggle"
+                        aria-label="Toggle language"
+                        title={lang === 'de' ? 'Switch to English' : 'Zu Deutsch wechseln'}
+                    >
+                        <Globe size={18} />
+                        <span className="lang-label">{lang === 'de' ? t.lang.en : t.lang.de}</span>
+                    </button>
                 </div>
             </div>
         </nav>

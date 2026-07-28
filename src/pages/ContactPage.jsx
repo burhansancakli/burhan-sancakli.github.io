@@ -1,14 +1,15 @@
 import React, { useState } from 'react';
 import { Send, CheckCircle, Mail, MapPin, Phone, Github, Linkedin } from 'lucide-react';
+import { useLang } from '../i18n/LanguageContext';
 
 const ContactPage = () => {
+    const { t } = useLang();
     const [isSuccess, setIsSuccess] = useState(false);
 
     const handleSubmit = (e) => {
         e.preventDefault();
 
         const form = e.target;
-
         fetch('https://formsubmit.co/burhan.sancakli@gmail.com', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
@@ -46,22 +47,22 @@ const ContactPage = () => {
                 <div className="text-center mb-16" data-animate="fade-up">
                     <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold mb-4">
                         <span className="bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-300">
-                            Get In Touch
+                            {t.contact.sectionTitle}
                         </span>
                     </h1>
                     <div className="w-20 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto rounded-full mb-4" />
-                    <p className="text-lg sm:text-xl text-gray-400 px-4">Let's work together on your next enterprise or analytics project.</p>
+                    <p className="text-lg sm:text-xl text-gray-400 px-4">{t.contact.sectionSubtitle}</p>
                 </div>
 
                 <div className="grid lg:grid-cols-2 gap-8 lg:gap-12">
                     <div data-animate="fade-left">
                         <div className="bg-white/5 border border-white/10 rounded-2xl p-8">
-                            <h2 className="text-2xl font-bold mb-6 text-white">Send Me a Message</h2>
+                            <h2 className="text-2xl font-bold mb-6 text-white">{t.contact.sendMessage}</h2>
                             {isSuccess ? (
                                 <div className="flex flex-col items-center justify-center py-12 text-center" data-animate="scale-in">
                                     <CheckCircle className="w-16 h-16 text-green-400 mb-4" />
-                                    <h3 className="text-2xl font-bold text-white mb-2">Message Sent!</h3>
-                                    <p className="text-gray-300">Thanks for reaching out. I'll get back to you soon.</p>
+                                    <h3 className="text-2xl font-bold text-white mb-2">{t.contact.messageSent}</h3>
+                                    <p className="text-gray-300">{t.contact.messageSentText}</p>
                                 </div>
                             ) : (
                                 <form onSubmit={handleSubmit} className="space-y-6">
@@ -69,38 +70,38 @@ const ContactPage = () => {
                                     <input type="hidden" name="_next" value={window.location.href} />
 
                                     <div>
-                                        <label htmlFor="name" className="block text-sm font-medium text-gray-300 mb-2">Name</label>
+                                        <label htmlFor="name" className="block text-sm font-medium text-gray-300 mb-2">{t.contact.name}</label>
                                         <input
                                             type="text"
                                             name="from_name"
                                             id="name"
                                             required
                                             className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-transparent transition-all"
-                                            placeholder="Your Name"
+                                            placeholder={t.contact.namePlaceholder}
                                         />
                                     </div>
 
                                     <div>
-                                        <label htmlFor="email" className="block text-sm font-medium text-gray-300 mb-2">Email</label>
+                                        <label htmlFor="email" className="block text-sm font-medium text-gray-300 mb-2">{t.contact.email}</label>
                                         <input
                                             type="email"
                                             name="from_email"
                                             id="email"
                                             required
                                             className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-transparent transition-all"
-                                            placeholder="your@email.com"
+                                            placeholder={t.contact.emailPlaceholder}
                                         />
                                     </div>
 
                                     <div>
-                                        <label htmlFor="message" className="block text-sm font-medium text-gray-300 mb-2">Message</label>
+                                        <label htmlFor="message" className="block text-sm font-medium text-gray-300 mb-2">{t.contact.message}</label>
                                         <textarea
                                             name="message"
                                             id="message"
                                             required
                                             rows={5}
                                             className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-transparent transition-all resize-none"
-                                            placeholder="Tell me about your project..."
+                                            placeholder={t.contact.messagePlaceholder}
                                         />
                                     </div>
 
@@ -108,7 +109,7 @@ const ContactPage = () => {
                                         type="submit"
                                         className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-medium py-3 rounded-lg transition-all flex items-center justify-center gap-2 relative overflow-hidden group"
                                     >
-                                        <span className="relative z-10">Send Message</span>
+                                        <span className="relative z-10">{t.contact.sendBtn}</span>
                                         <Send size={18} className="relative z-10" />
                                     </button>
                                 </form>
@@ -118,7 +119,7 @@ const ContactPage = () => {
 
                     <div className="space-y-6" data-animate="fade-right">
                         <div className="bg-white/5 border border-white/10 rounded-2xl p-8">
-                            <h2 className="text-2xl font-bold mb-6 text-white">Contact Information</h2>
+                            <h2 className="text-2xl font-bold mb-6 text-white">{t.contact.contactInfo}</h2>
                             <div className="space-y-4">
                                 {contactInfo.map((info, index) => (
                                     <a
@@ -139,7 +140,7 @@ const ContactPage = () => {
                         </div>
 
                         <div className="bg-white/5 border border-white/10 rounded-2xl p-8">
-                            <h2 className="text-2xl font-bold mb-6 text-white">Connect With Me</h2>
+                            <h2 className="text-2xl font-bold mb-6 text-white">{t.contact.connectWithMe}</h2>
                             <div className="flex gap-4">
                                 {socialLinks.map((social, index) => (
                                     <a
@@ -155,9 +156,9 @@ const ContactPage = () => {
                         </div>
 
                         <div className="bg-white/5 border border-white/10 rounded-2xl p-8">
-                            <h3 className="text-xl font-bold mb-3 text-white">Let's Build Something Great</h3>
+                            <h3 className="text-xl font-bold mb-3 text-white">{t.contact.letsBuild}</h3>
                             <p className="text-gray-300 text-sm leading-relaxed">
-                                I'm always interested in hearing about new projects and opportunities. Whether you have a question or just want to say hi, feel free to reach out.
+                                {t.contact.letsBuildText}
                             </p>
                         </div>
                     </div>

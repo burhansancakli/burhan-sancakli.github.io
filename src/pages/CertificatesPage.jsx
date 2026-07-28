@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import { ExternalLink, X, Award, TrendingUp, Code, Calendar, Target, Zap, BookOpen } from 'lucide-react';
+import { useLang } from '../i18n/LanguageContext';
 
 const CertificatesPage = () => {
+    const { t } = useLang();
     const [selectedCert, setSelectedCert] = useState(null);
 
     const certificates = [
@@ -43,11 +45,11 @@ const CertificatesPage = () => {
                 <div className="text-center mb-16" data-animate="fade-up">
                     <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold mb-4">
                         <span className="bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-300">
-                            Achievements & Events
+                            {t.certificates.sectionTitle}
                         </span>
                     </h1>
                     <div className="w-20 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto rounded-full mb-4" />
-                    <p className="text-lg sm:text-xl text-gray-400 px-4">Highlights from conferences, funded projects, and academic recognition.</p>
+                    <p className="text-lg sm:text-xl text-gray-400 px-4">{t.certificates.sectionSubtitle}</p>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
@@ -92,7 +94,7 @@ const CertificatesPage = () => {
                             </div>
                             <div>
                                 <div className="text-3xl font-bold text-white">3</div>
-                                <div className="text-sm text-gray-400">Events & Highlights</div>
+                                <div className="text-sm text-gray-400">{t.certificates.eventsCount}</div>
                             </div>
                         </div>
                     </div>
@@ -104,7 +106,7 @@ const CertificatesPage = () => {
                             </div>
                             <div>
                                 <div className="text-3xl font-bold text-white">2026</div>
-                                <div className="text-sm text-gray-400">Latest Funded Project</div>
+                                <div className="text-sm text-gray-400">{t.certificates.latestProject}</div>
                             </div>
                         </div>
                     </div>
@@ -116,7 +118,7 @@ const CertificatesPage = () => {
                             </div>
                             <div>
                                 <div className="text-3xl font-bold text-white">3</div>
-                                <div className="text-sm text-gray-400">Academic Programs</div>
+                                <div className="text-sm text-gray-400">{t.certificates.academicPrograms}</div>
                             </div>
                         </div>
                     </div>
@@ -128,7 +130,7 @@ const CertificatesPage = () => {
                             </div>
                             <div>
                                 <div className="text-lg font-bold text-white">2023–2026</div>
-                                <div className="text-sm text-gray-400">Highlighted Journey</div>
+                                <div className="text-sm text-gray-400">{t.certificates.journey}</div>
                             </div>
                         </div>
                     </div>
@@ -166,11 +168,11 @@ const CertificatesPage = () => {
                                     <span className="text-gray-400">{selectedCert.date}</span>
                                 </div>
                                 <div className="mb-5">
-                                    <h3 className="text-lg font-semibold text-blue-400 mb-2">About</h3>
+                                    <h3 className="text-lg font-semibold text-blue-400 mb-2">{t.certificates.about}</h3>
                                     <p className="text-gray-300 leading-relaxed text-sm">{selectedCert.fullDescription}</p>
                                 </div>
                                 <div className="mb-5">
-                                    <h3 className="text-lg font-semibold text-blue-400 mb-2">Skills Gained</h3>
+                                    <h3 className="text-lg font-semibold text-blue-400 mb-2">{t.certificates.skillsGained}</h3>
                                     <div className="flex flex-wrap gap-2">
                                         {selectedCert.skills.map((skill, index) => (
                                             <span
@@ -190,7 +192,7 @@ const CertificatesPage = () => {
                                         className="w-full px-5 py-2.5 bg-blue-600 hover:bg-blue-700 rounded-lg font-medium flex items-center justify-center gap-2 transition-colors text-sm"
                                     >
                                         <ExternalLink size={16} />
-                                        Verify Achievement
+                                        {t.certificates.verify}
                                     </a>
                                 </div>
                             </div>
@@ -207,9 +209,9 @@ const CertificatesPage = () => {
                                 <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 mb-4">
                                     <Target size={32} className="text-white" />
                                 </div>
-                                <h3 className="text-3xl font-bold text-white mb-3">Continuous Professional Growth</h3>
+                                <h3 className="text-3xl font-bold text-white mb-3">{t.certificates.continuousGrowth}</h3>
                                 <p className="text-gray-300 leading-relaxed max-w-2xl mx-auto">
-                                    I keep learning and applying emerging technologies across enterprise systems, data engineering, and AI-powered automation.
+                                    {t.certificates.growthText}
                                 </p>
                             </div>
                             <div className="grid md:grid-cols-3 gap-6 mt-8">
@@ -217,22 +219,22 @@ const CertificatesPage = () => {
                                     <div className="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center mb-4">
                                         <BookOpen size={24} className="text-blue-400" />
                                     </div>
-                                    <h4 className="text-lg font-semibold text-white mb-2">Always Learning</h4>
-                                    <p className="text-gray-400 text-sm">Continuously exploring new technologies, frameworks, and architecture patterns.</p>
+                                    <h4 className="text-lg font-semibold text-white mb-2">{t.certificates.alwaysLearning}</h4>
+                                    <p className="text-gray-400 text-sm">{t.certificates.alwaysLearningText}</p>
                                 </div>
                                 <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-6 hover:bg-white/10 transition-all duration-300">
                                     <div className="w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center mb-4">
                                         <Award size={24} className="text-purple-400" />
                                     </div>
-                                    <h4 className="text-lg font-semibold text-white mb-2">Industry Standards</h4>
-                                    <p className="text-gray-400 text-sm">Maintaining high engineering and quality standards across every project.</p>
+                                    <h4 className="text-lg font-semibold text-white mb-2">{t.certificates.industryStandards}</h4>
+                                    <p className="text-gray-400 text-sm">{t.certificates.industryStandardsText}</p>
                                 </div>
                                 <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-6 hover:bg-white/10 transition-all duration-300">
                                     <div className="w-12 h-12 rounded-full bg-pink-500/20 flex items-center justify-center mb-4">
                                         <Zap size={24} className="text-pink-400" />
                                     </div>
-                                    <h4 className="text-lg font-semibold text-white mb-2">Impactful Delivery</h4>
-                                    <p className="text-gray-400 text-sm">Delivering solutions that improve business performance, stability, and scale.</p>
+                                    <h4 className="text-lg font-semibold text-white mb-2">{t.certificates.impactfulDelivery}</h4>
+                                    <p className="text-gray-400 text-sm">{t.certificates.impactfulDeliveryText}</p>
                                 </div>
                             </div>
                         </div>

@@ -6,6 +6,7 @@ import {
     Wrench, Timer, Container, Rocket,
     Bot, Theater, Calculator, Ruler, Zap, CheckCircle,
 } from 'lucide-react';
+import { useLang } from '../i18n/LanguageContext';
 
 const skillsData = [
     { name: 'C#', category: 'Programming & Frameworks', icon: Code },
@@ -48,10 +49,19 @@ const skillsData = [
     { name: 'Unit Testing', category: 'Tools & Practices', icon: CheckCircle },
 ];
 
-const categories = ['All Skills', 'Programming & Frameworks', 'Database & Data', 'Analytics & Automation', 'Tools & Practices'];
+const categoryKeys = ['All Skills', 'Programming & Frameworks', 'Database & Data', 'Analytics & Automation', 'Tools & Practices'];
 
 const SkillsPage = () => {
+    const { t } = useLang();
     const [activeFilter, setActiveFilter] = useState('All Skills');
+
+    const categoryLabels = {
+        'All Skills': t.skills.allSkills,
+        'Programming & Frameworks': 'Programming & Frameworks',
+        'Database & Data': 'Database & Data',
+        'Analytics & Automation': 'Analytics & Automation',
+        'Tools & Practices': 'Tools & Practices',
+    };
 
     const filteredSkills = activeFilter === 'All Skills'
         ? skillsData
@@ -64,18 +74,18 @@ const SkillsPage = () => {
                 <div className="text-center mb-16" data-animate="fade-up">
                     <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold mb-4">
                         <span className="bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-300">
-                            Skills & Technologies
+                            {t.skills.sectionTitle}
                         </span>
                     </h1>
                     <div className="w-20 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto rounded-full mb-4" />
                     <p className="text-base sm:text-lg text-gray-400 max-w-4xl mx-auto leading-relaxed px-4">
-                        Core expertise in full-stack development, data engineering, enterprise automation, and e-commerce analytics.
+                        {t.skills.sectionSubtitle}
                     </p>
                 </div>
 
                 {/* Category Filter */}
                 <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-12 px-4">
-                    {categories.map((category) => (
+                    {categoryKeys.map((category) => (
                         <button
                             key={category}
                             onClick={() => setActiveFilter(category)}
@@ -85,7 +95,7 @@ const SkillsPage = () => {
                                     : 'bg-white/5 text-gray-300 border border-white/10 hover:bg-white/10 hover:border-blue-500/50'
                             }`}
                         >
-                            {category}
+                            {categoryLabels[category]}
                         </button>
                     ))}
                 </div>
@@ -115,9 +125,9 @@ const SkillsPage = () => {
                 <div className="mt-16 text-center" data-animate="fade-up" style={{ animationDelay: '0.2s' }}>
                     <div className="cta-card p-8 max-w-3xl mx-auto relative overflow-hidden">
                         <div className="cta-card-bg" />
-                        <h3 className="text-2xl font-bold mb-4 text-gradient-animated relative z-10">Continuous Learning</h3>
+                        <h3 className="text-2xl font-bold mb-4 text-gradient-animated relative z-10">{t.skills.continuousLearning}</h3>
                         <p className="text-gray-300 leading-relaxed relative z-10">
-                            I stay current with modern frameworks, data tools, and architecture patterns to deliver dependable enterprise systems.
+                            {t.skills.continuousLearningText}
                         </p>
                     </div>
                 </div>

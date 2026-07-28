@@ -1,7 +1,10 @@
 import React from 'react';
 import { Download, Mail, MapPin, Linkedin, Github, Briefcase, GraduationCap, Award, Code } from 'lucide-react';
+import { useLang } from '../i18n/LanguageContext';
 
 const ResumePage = () => {
+    const { t } = useLang();
+
     const resumeData = {
         personal: {
             name: 'Burhan Sancaklı',
@@ -139,11 +142,11 @@ const ResumePage = () => {
                 <div className="text-center mb-16" data-animate="fade-up">
                     <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold mb-4">
                         <span className="bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-300">
-                            Resume
+                            {t.resume.sectionTitle}
                         </span>
                     </h1>
                     <div className="w-20 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto rounded-full mb-4" />
-                    <p className="text-lg sm:text-xl text-gray-400 px-4">Professional Experience & Qualifications</p>
+                    <p className="text-lg sm:text-xl text-gray-400 px-4">{t.resume.sectionSubtitle}</p>
                 </div>
 
                 <div className="space-y-8">
@@ -180,7 +183,7 @@ const ResumePage = () => {
                             <div className="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center">
                                 <Briefcase size={20} className="text-blue-400" />
                             </div>
-                            <h3 className="text-2xl font-bold text-white">Experience</h3>
+                            <h3 className="text-2xl font-bold text-white">{t.resume.experience}</h3>
                         </div>
 
                         {resumeData.experience.map((exp, index) => (
@@ -208,7 +211,7 @@ const ResumePage = () => {
                             <div className="w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center">
                                 <GraduationCap size={20} className="text-purple-400" />
                             </div>
-                            <h3 className="text-2xl font-bold text-white">Education</h3>
+                            <h3 className="text-2xl font-bold text-white">{t.resume.education}</h3>
                         </div>
 
                         {resumeData.education.map((edu, index) => (
@@ -236,7 +239,7 @@ const ResumePage = () => {
                             <div className="w-10 h-10 rounded-full bg-green-500/20 flex items-center justify-center">
                                 <Code size={20} className="text-green-400" />
                             </div>
-                            <h3 className="text-2xl font-bold text-white">Skills</h3>
+                            <h3 className="text-2xl font-bold text-white">{t.resume.skills}</h3>
                         </div>
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -260,7 +263,7 @@ const ResumePage = () => {
                             <div className="w-10 h-10 rounded-full bg-orange-500/20 flex items-center justify-center">
                                 <Award size={20} className="text-orange-400" />
                             </div>
-                            <h3 className="text-2xl font-bold text-white">Achievements</h3>
+                            <h3 className="text-2xl font-bold text-white">{t.resume.achievements}</h3>
                         </div>
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -276,8 +279,8 @@ const ResumePage = () => {
 
                     <div className="bg-white/5 border border-white/10 rounded-2xl p-8" data-animate="fade-up">
                         <div className="text-center mb-6">
-                            <h3 className="text-2xl font-bold text-white mb-4">Download Resume</h3>
-                            <p className="text-gray-400 mb-6">View or download my complete resume in PDF format</p>
+                            <h3 className="text-2xl font-bold text-white mb-4">{t.resume.downloadTitle}</h3>
+                            <p className="text-gray-400 mb-6">{t.resume.downloadText}</p>
 
                             <a
                                 href="/portfolio.pdf"
@@ -285,7 +288,7 @@ const ResumePage = () => {
                                 className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition-colors"
                             >
                                 <Download size={20} />
-                                Download PDF Resume
+                                {t.resume.downloadBtn}
                             </a>
                         </div>
 
@@ -293,7 +296,7 @@ const ResumePage = () => {
                             <iframe
                                 src="/portfolio.pdf"
                                 className="w-full h-[600px]"
-                                title="Resume Preview"
+                                title={t.resume.preview}
                             />
                         </div>
                     </div>

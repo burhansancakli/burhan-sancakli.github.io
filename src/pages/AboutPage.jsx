@@ -1,18 +1,20 @@
 import React from 'react';
 import { Mail, MapPin, Linkedin, Github, Code, Award, Briefcase, GraduationCap, Lightbulb } from 'lucide-react';
+import { useLang } from '../i18n/LanguageContext';
 
 const AboutPage = () => {
+    const { t } = useLang();
     return (
         <div id="about" className="min-h-screen py-20 pt-32 px-4">
             <div className="container mx-auto px-4 sm:px-6 max-w-6xl">
                 <div className="text-center mb-16" data-animate="fade-up">
                     <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold mb-4">
                         <span className="bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-300">
-                            About Me
+                            {t.about.sectionTitle}
                         </span>
                     </h1>
                     <div className="w-20 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto rounded-full mb-4" />
-                    <p className="text-lg sm:text-xl text-gray-400">Senior engineer delivering scalable, enterprise-grade solutions.</p>
+                    <p className="text-lg sm:text-xl text-gray-400">{t.about.sectionSubtitle}</p>
                 </div>
 
                 <div className="space-y-8">
@@ -50,7 +52,7 @@ const AboutPage = () => {
                                 <Briefcase size={24} className="text-blue-400" />
                             </div>
                             <div className="text-3xl font-bold text-white mb-1">5+</div>
-                            <div className="text-sm text-gray-400">Years Experience</div>
+                            <div className="text-sm text-gray-400">{t.about.yearsExp}</div>
                         </div>
 
                         <div className="bg-white/5 border border-white/10 rounded-xl p-6 text-center hover:bg-white/10 transition-colors">
@@ -58,7 +60,7 @@ const AboutPage = () => {
                                 <Award size={24} className="text-purple-400" />
                             </div>
                             <div className="text-3xl font-bold text-white mb-1">10+</div>
-                            <div className="text-sm text-gray-400">Featured Projects</div>
+                            <div className="text-sm text-gray-400">{t.about.featuredProjects}</div>
                         </div>
 
                         <div className="bg-white/5 border border-white/10 rounded-xl p-6 text-center hover:bg-white/10 transition-colors">
@@ -66,7 +68,7 @@ const AboutPage = () => {
                                 <Code size={24} className="text-green-400" />
                             </div>
                             <div className="text-3xl font-bold text-white mb-1">8</div>
-                            <div className="text-sm text-gray-400">Core Technologies</div>
+                            <div className="text-sm text-gray-400">{t.about.coreTech}</div>
                         </div>
 
                         <div className="bg-white/5 border border-white/10 rounded-xl p-6 text-center hover:bg-white/10 transition-colors">
@@ -74,12 +76,12 @@ const AboutPage = () => {
                                 <GraduationCap size={24} className="text-orange-400" />
                             </div>
                             <div className="text-3xl font-bold text-white mb-1">3</div>
-                            <div className="text-sm text-gray-400">Academic Programs</div>
+                            <div className="text-sm text-gray-400">{t.about.academicPrograms}</div>
                         </div>
                     </div>
 
                     <div className="bg-white/5 border border-white/10 rounded-2xl p-8 stagger-3" data-animate="fade-up">
-                        <h3 className="text-2xl font-bold text-white mb-6">What I Do</h3>
+                        <h3 className="text-2xl font-bold text-white mb-6">{t.about.whatIDo}</h3>
                         <div className="grid md:grid-cols-2 gap-6">
                             <div className="space-y-4">
                                 <div className="flex items-start gap-4">
@@ -87,9 +89,9 @@ const AboutPage = () => {
                                         <Code size={20} className="text-blue-400" />
                                     </div>
                                     <div>
-                                        <h4 className="text-lg font-semibold text-white mb-1">System Development</h4>
+                                        <h4 className="text-lg font-semibold text-white mb-1">{t.about.systemDev}</h4>
                                         <p className="text-gray-400 text-sm">
-                                            Building scalable frontend and backend solutions with clean architecture and strong performance.
+                                            {t.about.systemDevText}
                                         </p>
                                     </div>
                                 </div>
@@ -99,9 +101,9 @@ const AboutPage = () => {
                                         <Award size={20} className="text-purple-400" />
                                     </div>
                                     <div>
-                                        <h4 className="text-lg font-semibold text-white mb-1">Web Scraping</h4>
+                                        <h4 className="text-lg font-semibold text-white mb-1">{t.about.webScraping}</h4>
                                         <p className="text-gray-400 text-sm">
-                                            Designing resilient scraping infrastructure for e-commerce marketplaces and large-scale data collection.
+                                            {t.about.webScrapingText}
                                         </p>
                                     </div>
                                 </div>
@@ -113,9 +115,9 @@ const AboutPage = () => {
                                         <Lightbulb size={20} className="text-green-400" />
                                     </div>
                                     <div>
-                                        <h4 className="text-lg font-semibold text-white mb-1">Data Engineering</h4>
+                                        <h4 className="text-lg font-semibold text-white mb-1">{t.about.dataEng}</h4>
                                         <p className="text-gray-400 text-sm">
-                                            Building ETL pipelines, data ingestion services, and analytics-ready data warehouses.
+                                            {t.about.dataEngText}
                                         </p>
                                     </div>
                                 </div>
@@ -125,9 +127,9 @@ const AboutPage = () => {
                                         <Briefcase size={20} className="text-orange-400" />
                                     </div>
                                     <div>
-                                        <h4 className="text-lg font-semibold text-white mb-1">AI & Automation</h4>
+                                        <h4 className="text-lg font-semibold text-white mb-1">{t.about.aiAutomation}</h4>
                                         <p className="text-gray-400 text-sm">
-                                            Creating AI-assisted customer engagement systems, RAG solutions, and automation workflows.
+                                            {t.about.aiAutomationText}
                                         </p>
                                     </div>
                                 </div>
@@ -136,7 +138,7 @@ const AboutPage = () => {
                     </div>
 
                     <div className="bg-white/5 border border-white/10 rounded-2xl p-8 stagger-4" data-animate="fade-up">
-                        <h3 className="text-2xl font-bold text-white mb-6">Let's Connect</h3>
+                        <h3 className="text-2xl font-bold text-white mb-6">{t.about.letsConnect}</h3>
                         <div className="grid md:grid-cols-2 gap-6">
                             <div className="space-y-4">
                                 <div className="flex items-center gap-3">

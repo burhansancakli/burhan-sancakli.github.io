@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { Github, Linkedin, Mail } from 'lucide-react';
+import { useLang } from '../i18n/LanguageContext';
 
 const HomePage = () => {
+    const { t } = useLang();
     const [currentRoleIndex, setCurrentRoleIndex] = useState(0);
     const [displayedText, setDisplayedText] = useState('');
     const [isDeleting, setIsDeleting] = useState(false);
@@ -47,9 +49,9 @@ const HomePage = () => {
                     <div className="space-y-6 relative z-10" data-animate="fade-left">
                         <div className="stagger-1" data-animate="fade-up">
                             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight">
-                                Hi, I'm{' '}
+                                {t.home.greeting}{' '}
                                 <span className="text-gradient-animated whitespace-nowrap">
-                                    Burhan Sancaklı
+                                    {t.home.name}
                                 </span>
                             </h1>
                         </div>
@@ -68,7 +70,7 @@ const HomePage = () => {
                         <p
                             className="text-lg md:text-xl text-gray-400 italic leading-relaxed max-w-xl border-l-4 border-blue-400 pl-4 stagger-3" data-animate="fade-up"
                         >
-                            Senior engineer with nearly 5 years building enterprise-grade systems, e-commerce analytics platforms, ETL pipelines, and AI-assisted automation solutions.
+                            {t.home.bio}
                         </p>
 
                         <div

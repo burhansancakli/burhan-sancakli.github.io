@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import { ExternalLink, Github, X } from 'lucide-react';
+import { useLang } from '../i18n/LanguageContext';
 
 const ProjectsPage = () => {
+    const { t } = useLang();
     const [selectedProject, setSelectedProject] = useState(null);
 
     const displayProjects = [
@@ -113,11 +115,11 @@ const ProjectsPage = () => {
                 <div className="text-center mb-16" data-animate="fade-up">
                     <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold mb-4">
                         <span className="bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-300">
-                            Featured Projects
+                            {t.projects.sectionTitle}
                         </span>
                     </h1>
                     <div className="w-20 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto rounded-full mb-4" />
-                    <p className="text-lg sm:text-xl text-gray-400">Enterprise-grade systems, analytics platforms, and research-driven engineering work.</p>
+                    <p className="text-lg sm:text-xl text-gray-400">{t.projects.sectionSubtitle}</p>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
@@ -234,7 +236,7 @@ const ProjectsPage = () => {
                                     className="flex-1 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 rounded-lg font-medium flex items-center justify-center gap-2 transition-colors text-sm"
                                 >
                                     <ExternalLink size={16} />
-                                    Live Demo
+                                    {t.projects.visitProject}
                                 </a>
                                 <a
                                     href={selectedProject.github}
@@ -243,7 +245,7 @@ const ProjectsPage = () => {
                                     className="flex-1 px-5 py-2.5 bg-white/5 border border-white/10 hover:bg-white/10 rounded-lg font-medium flex items-center justify-center gap-2 transition-colors text-sm"
                                 >
                                     <Github size={16} />
-                                    View Code
+                                    {t.projects.viewOnGithub}
                                 </a>
                             </div>
                         </div>

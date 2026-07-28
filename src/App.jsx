@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { BrowserRouter as Router } from 'react-router-dom';
+import { LanguageProvider } from './i18n/LanguageContext';
 import Layout from './components/Layout';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
@@ -11,13 +12,11 @@ import ResumePage from './pages/ResumePage';
 
 function Portfolio() {
   useEffect(() => {
-    // Scroll to hash section on initial page load if present
     const hash = window.location.hash;
     if (hash) {
       const id = hash.replace('#', '');
       const element = document.getElementById(id);
       if (element) {
-        // Small delay to ensure the DOM is fully constructed and styles are applied
         const timer = setTimeout(() => {
           element.scrollIntoView({ behavior: 'smooth' });
         }, 300);
@@ -41,13 +40,14 @@ function Portfolio() {
 
 function App() {
   return (
-    <Router>
-      <Layout>
-        <Portfolio />
-      </Layout>
-    </Router>
+    <LanguageProvider>
+      <Router>
+        <Layout>
+          <Portfolio />
+        </Layout>
+      </Router>
+    </LanguageProvider>
   );
 }
 
 export default App;
-
