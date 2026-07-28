@@ -38,10 +38,10 @@ const AboutPage = () => {
                             <h2 className="text-3xl font-bold text-white mb-2">Burhan Sancaklı</h2>
                             <p className="text-xl text-blue-400 mb-4">Senior Full-Stack Software Engineer</p>
                             <p className="text-gray-300 leading-relaxed mb-4">
-                                Senior Full-Stack Software Engineer with almost 5 years of professional experience in frontend development, backend systems, data engineering, ETL pipelines, and large-scale web scraping solutions.
+                                {t.about.bio1}
                             </p>
                             <p className="text-gray-300 leading-relaxed">
-                                I build scalable systems for e-commerce analytics, AI-assisted automation, and enterprise reporting applications with a strong focus on performance, maintainability, and team collaboration.
+                                {t.about.bio2}
                             </p>
                         </div>
                     </div>

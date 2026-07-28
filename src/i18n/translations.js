@@ -101,6 +101,8 @@ const translations = {
             aiAutomationText: 'Entwicklung von KI-gestützten Customer-Engagement-Systemen, RAG-Lösungen und Automatisierungsworkflows.',
             letsConnect: 'Verbinden wir uns',
             location: 'Rostock',
+            bio1: 'Senior Full-Stack Software-Entwickler mit 5 Jahren Berufserfahrung in der Frontend- und Backend-Entwicklung, im Data Engineering, in der Erstellung von ETL-Pipelines sowie in der Entwicklung großflächiger Web-Scraping-Lösungen.',
+            bio2: 'Ich erstelle skalierbare Systeme für E-Commerce-Analysen, KI-gestützte Automatisierung und Enterprise-Reporting-Anwendungen mit starkem Fokus auf Performance, Wartbarkeit und Teamzusammenarbeit.',
         },
 
         // ResumePage
@@ -305,6 +307,8 @@ const translations = {
             aiAutomationText: 'Creating AI-assisted customer engagement systems, RAG solutions, and automation workflows.',
             letsConnect: 'Let\'s Connect',
             location: 'Rostock',
+            bio1: 'Senior Full-Stack Software Engineer with almost 5 years of professional experience in frontend development, backend systems, data engineering, ETL pipelines, and large-scale web scraping solutions.',
+            bio2: 'I build scalable systems for e-commerce analytics, AI-assisted automation, and enterprise reporting applications with a strong focus on performance, maintainability, and team collaboration.',
         },
 
         // ContactPage
