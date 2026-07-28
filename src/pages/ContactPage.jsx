@@ -139,21 +139,7 @@ const ContactPage = () => {
                             </div>
                         </div>
 
-                        <div className="bg-white/5 border border-white/10 rounded-2xl p-8">
-                            <h2 className="text-2xl font-bold mb-6 text-white">{t.contact.connectWithMe}</h2>
-                            <div className="flex gap-4">
-                                {socialLinks.map((social, index) => (
-                                    <a
-                                        key={index}
-                                        href={social.href}
-                                        className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-blue-500/20 hover:border-blue-500/50 transition-all"
-                                        aria-label={social.label}
-                                    >
-                                        <social.icon size={20} className="text-gray-300" />
-                                    </a>
-                                ))}
-                            </div>
-                        </div>
+
 
                         <div className="bg-white/5 border border-white/10 rounded-2xl p-8">
                             <h3 className="text-xl font-bold mb-3 text-white">{t.contact.letsBuild}</h3>
