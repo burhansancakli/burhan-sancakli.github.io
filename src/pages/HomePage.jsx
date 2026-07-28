@@ -125,7 +125,7 @@ const HomePage = () => {
                             >
                                 <img
                                     src="/profile.jpg"
-                                    alt="Burhan Sancaklı"
+                                    alt="Burhan Sancakli"
                                     className="w-full h-full object-cover"
                                 />
                                 <div

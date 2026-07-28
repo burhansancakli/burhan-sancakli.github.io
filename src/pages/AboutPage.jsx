@@ -25,7 +25,7 @@ const AboutPage = () => {
                                 <div className="relative w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 lg:w-88 lg:h-88 rounded-full overflow-hidden">
                                     <img
                                         src="/profile.jpg"
-                                        alt="Burhan Sancaklı"
+                                        alt="Burhan Sancakli"
                                         className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                                     />
                                 </div>
@@ -35,7 +35,7 @@ const AboutPage = () => {
                         </div>
 
                         <div className="bg-white/5 border border-white/10 rounded-2xl p-8 flex flex-col justify-center" data-animate="fade-right">
-                            <h2 className="text-3xl font-bold text-white mb-2">Burhan Sancaklı</h2>
+                            <h2 className="text-3xl font-bold text-white mb-2">Burhan Sancakli</h2>
                             <p className="text-xl text-blue-400 mb-4">Senior Full-Stack Software Engineer</p>
                             <p className="text-gray-300 leading-relaxed mb-4">
                                 {t.about.bio1}

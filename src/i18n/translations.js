@@ -13,7 +13,7 @@ const translations = {
         // HomePage
         home: {
             greeting: 'Hallo, ich bin',
-            name: 'Burhan Sancaklı',
+            name: 'Burhan Sancakli',
             title: 'Full-Stack Software-Entwickler',
             bio: 'Ich erstelle skalierbare Systeme für E-Commerce-Analysen, KI-gestützte Automatisierung und Enterprise-Reporting-Anwendungen.',
             viewProjects: 'Projekte ansehen',
@@ -219,7 +219,7 @@ const translations = {
         // HomePage
         home: {
             greeting: 'Hello, I\'m',
-            name: 'Burhan Sancaklı',
+            name: 'Burhan Sancakli',
             title: 'Full-Stack Software Engineer',
             bio: 'I build scalable systems for e-commerce analytics, AI-assisted automation, and enterprise reporting applications.',
             viewProjects: 'View Projects',

@@ -7,7 +7,7 @@ const ResumePage = () => {
 
     const resumeData = {
         personal: {
-            name: 'Burhan Sancaklı',
+            name: 'Burhan Sancakli',
             title: lang === 'de' ? 'Senior Full-Stack Software-Entwickler' : 'Senior Full-Stack Software Engineer',
             email: 'burhan.sancakli@gmail.com',
             linkedin: 'https://linkedin.com/in/burhansancakli',
