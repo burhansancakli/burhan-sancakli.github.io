@@ -7,7 +7,6 @@ import AboutPage from './pages/AboutPage';
 import SkillsPage from './pages/SkillsPage';
 import ProjectsPage from './pages/ProjectsPage';
 import ContactPage from './pages/ContactPage';
-import CertificatesPage from './pages/CertificatesPage';
 import ResumePage from './pages/ResumePage';
 
 function Portfolio() {
@@ -30,7 +29,6 @@ function Portfolio() {
       <HomePage />
       <ProjectsPage />
       <SkillsPage />
-      <CertificatesPage />
       <ResumePage />
       <AboutPage />
       <ContactPage />
