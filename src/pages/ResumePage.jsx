@@ -45,7 +45,7 @@ const ResumePage = () => {
                 degree: 'M.Sc. Computer Science International',
                 institution: 'Universität Rostock',
                 period: 'April 2026 – heute',
-                location: 'Istanbul',
+                location: 'Rostock',
                 details: [t.resume.edu1Details],
             },
             {
